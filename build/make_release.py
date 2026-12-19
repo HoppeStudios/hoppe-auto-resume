@@ -112,11 +112,11 @@ APP_SOURCES = {".mcp.json": "build/plugin-mcp.json"}
 # copy in the archive is that entry, and CHANGELOG_PAGE says where the rest is. The file in the repository stays whole;
 # build/release_notes.py reads that one.
 CHANGELOG = "docs/CHANGELOG.md"
-CHANGELOG_PAGE = "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/CHANGELOG.md"
+CHANGELOG_PAGE = "https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/CHANGELOG.md"
 # The README in the archive is a copy: a relative link or picture of the repository's README whose target the archive does
 # not carry (the guide, the pictures under docs/images/) would lead nowhere on a person's PC, so absolute_links makes it
 # the address of that file on GitHub at this release's tag. The repository's own README.md stays as it is.
-REPOSITORY_URL = "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows"
+REPOSITORY_URL = "https://github.com/HoppeStudios/hoppe-auto-resume"
 PICTURE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico")
 # Where a README names a path: a Markdown link or picture's (...), an HTML src= or href=, a reference definition.
 README_LINK = re.compile(r"""(\]\(\s*<?|\b(?:src|href)\s*=\s*["']|^\[[^\]\n]+\]:[ \t]*)([^)\s"'>]+)""", re.MULTILINE)

@@ -159,7 +159,7 @@ namespace AgentAutoResumeSetup
             {
                 if (!hook)
                 {
-                    Say.Line("Agent Auto Resume setup: unpacking " + Embedded.Archive + " into " + folder.Path);
+                    Say.Line("Hoppe Auto Resume setup: unpacking " + Embedded.Archive + " into " + folder.Path);
                 }
                 string failed = Unpacking.Into(archive, folder.Path);
                 if (Closing.Now)
@@ -234,7 +234,7 @@ namespace AgentAutoResumeSetup
             bool stillRunning = false;
             try
             {
-                heard("Agent Auto Resume setup: unpacking " + Embedded.Archive + " into " + folder.Path);
+                heard("Hoppe Auto Resume setup: unpacking " + Embedded.Archive + " into " + folder.Path);
                 string failed = Unpacking.Into(archive, folder.Path, delegate(int done, int total)
                 {
                     unpacked(total > 0 ? (double)done / total : 1.0);

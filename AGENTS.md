@@ -1,10 +1,10 @@
-# Agent-auto-resume-windows 项目协作与发布强制规则
+# Hoppe Auto Resume 项目协作与发布强制规则
 
-本仓库（`https://github.com/ZhangShuo-Master/Agent-auto-resume-windows`）每次完成更新时，必须严格遵守以下两项规则：
+本仓库（`https://github.com/HoppeStudios/hoppe-auto-resume`）每次完成更新时，必须严格遵守以下两项规则：
 
 ## 1. 同步更新 GitHub 链接与项目介绍
 - 每次功能开发、修复或发行变更完成后，检查并同步更新 `README.md`、相关文档，以及 GitHub 仓库的 **About**（Description 与 Topics）。
-- 确保所有仓库地址、文档地址、插件清单及下载链接均指向 `https://github.com/ZhangShuo-Master/Agent-auto-resume-windows`，无失效分支/死链或旧上游下载链接残留。
+- 确保所有仓库地址、文档地址、插件清单及下载链接均指向 `https://github.com/HoppeStudios/hoppe-auto-resume`，无失效分支/死链或旧上游下载链接残留。
 - 将最新变更提交并推送到 `origin/main`。
 
 ## 2. 严格递增版本号并发布新的 GitHub Release
@@ -38,4 +38,4 @@
 4. **回填 SHA-256 校验值并实测公网下载链路**：
    - 通过未认证公网 HTTPS 下载新发布的 4 个产物并核对实际 SHA-256 与 `.sha256` 伴随文件完全一致。
    - 将新发布 `AgentAutoResume-vX.Y.Z-win-x64.zip` 的 64 位小写 SHA-256 写入 `scripts/release.json` 的 `sha256["X.Y.Z"]`（预发布版按规范不写死哈希），同步记录到 `PROJECT_STATUS.md` 并推送至 `origin/main`。
-   - 验证 `https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/latest` 跳转（正式版）、`raw.githubusercontent.com/.../main/scripts/release.json` 与 `scripts/bootstrap.ps1 -CheckOnly` 链路正常。
+   - 验证 `https://github.com/HoppeStudios/hoppe-auto-resume/releases/latest` 跳转（正式版）、`raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/main/scripts/release.json` 与 `scripts/bootstrap.ps1 -CheckOnly` 链路正常。

@@ -935,7 +935,7 @@ class SidePanelMeasurementTests(unittest.TestCase):
 
     def test_mp1_records_counts_and_booleans_and_nothing_a_server_said(self):
         tool = settings_tool()
-        tool["description"] = "Show the Agent Auto Resume settings panel"
+        tool["description"] = "Show the Hoppe Auto Resume settings panel"
         record, _session = self.run_one(Measurement.MP1, lambda params: {
             "data": [mcp_server("agent-auto-resume", tool)]})
         text = json.dumps([record["observed"], record["note"]])

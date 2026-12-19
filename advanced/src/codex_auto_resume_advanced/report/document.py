@@ -37,8 +37,8 @@ TOOL = "agent-auto-resume"
 EDITION = "advanced"
 # The repository a report is sent to. Its owner adds evidence with the maintainer's tool, into the
 # compatibility data itself, and GitHub cannot fork a repository into the account that owns it.
-REPOSITORY = "ZhangShuo-Master/Agent-auto-resume-windows"
-RECORDED_BY = "Agent Auto Resume %s (advanced edition), on a contributor's Windows machine"
+REPOSITORY = "HoppeStudios/hoppe-auto-resume"
+RECORDED_BY = "Hoppe Auto Resume %s (advanced edition), on a contributor's Windows machine"
 NOTE = ("Content-free: counts, states and times from this machine's own records, with no conversation text, "
         "identifiers or paths, counted only towards the Reported grade beside the version and never towards a "
         "version's tier.")

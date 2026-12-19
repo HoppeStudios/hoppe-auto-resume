@@ -1,8 +1,8 @@
 # Optional features
 
-Agent Auto Resume includes these features in the same Windows installer. All are off on a fresh installation. Open **Advanced features**, choose a capability and review its requirements, effects and risks before enabling it. Updates preserve the choices saved in your installation.
+Hoppe Auto Resume includes these features in the same Windows installer. All are off on a fresh installation. Open **Advanced features**, choose a capability and review its requirements, effects and risks before enabling it. Updates preserve the choices saved in your installation.
 
-The capability reference below was inherited from the development baseline. In its descriptions, “standard edition” describes the default behavior and “advanced edition” describes the optional features included with Agent Auto Resume.
+The capability reference below was inherited from the development baseline. In its descriptions, “standard edition” describes the default behavior and “advanced edition” describes the optional features included with Hoppe Auto Resume.
 
 ## Today's capabilities
 

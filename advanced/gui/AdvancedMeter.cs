@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the saved accounts' usage meters, on the automatic account switch's card (v0.6.22 final; the owner's
+// Hoppe Auto Resume - the saved accounts' usage meters, on the automatic account switch's card (v0.6.22 final; the owner's
 // mock of 2026-11-08).
 //
 // Each meter is a groove in the Soft design's inset look - the scroll bar's well (SoftBar.TrackFill, its hairline and the

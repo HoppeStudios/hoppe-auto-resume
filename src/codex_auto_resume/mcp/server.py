@@ -203,7 +203,7 @@ class Server:
                              "resources": {"subscribe": False, "listChanged": False}},
             "serverInfo": {"name": SERVER_NAME, "version": self._version()},
             "instructions": (
-                "Manage Agent Auto Resume, which recovers the exact Codex task an "
+                "Manage Hoppe Auto Resume, which recovers the exact Codex task an "
                 "interruption stopped. Use open_settings when the user wants to see or "
                 "change how it behaves. Identify a pending recovery only by the exact "
                 "interruption id from list_pending; never by title, project or recency. "
@@ -501,7 +501,7 @@ class Server:
     # launched by Windows as well.
     ENDS_WITH_CODEX = {
         True: "It was started from inside Codex, which ends what its plugins start, so it stops "
-              "when Codex closes, if not sooner. Once Codex has closed, open Agent Auto Resume "
+              "when Codex closes, if not sooner. Once Codex has closed, open Hoppe Auto Resume "
               "from the Start menu and start it there, or turn on Run at Windows sign-in in the "
               "Dashboard so it starts with Windows.",
         None: "It was started from inside Codex, and Windows would not say whether Codex ends what "

@@ -1,7 +1,7 @@
 {
   "name": "agent-auto-resume-windows",
   "interface": {
-    "displayName": "Agent Auto Resume (Windows)"
+    "displayName": "Hoppe Auto Resume (Windows)"
   },
   "plugins": [
     {

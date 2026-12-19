@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - Pending is one list (v0.6.19, issue #50; the owner's decision of 2026-10-24).
+// Hoppe Auto Resume - Pending is one list (v0.6.19, issue #50; the owner's decision of 2026-10-24).
 //
 // The reset rules still to act (AdvancedResets.cs, their own form stays on their card) and the messages still to go
 // (AdvancedQueue.cs) are rows of Pending's one list, after the recoveries - no tab strip, nothing above the list. The

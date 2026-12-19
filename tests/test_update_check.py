@@ -32,8 +32,8 @@ BOOTSTRAP = ROOT / "scripts" / "bootstrap.ps1"
 POWERSHELL = (Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
               / "WindowsPowerShell" / "v1.0" / "powershell.exe")
 
-OWNER = "ZhangShuo-Master"
-REPO = "Agent-auto-resume-windows"
+OWNER = "HoppeStudios"
+REPO = "hoppe-auto-resume"
 TAG = "https://github.com/%s/%s/releases/tag/" % (OWNER, REPO)
 
 # Each case is a final URL - where the request ended up after redirects - and what the

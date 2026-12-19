@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the Advanced features page's watch log (v0.6.14): what the open capability would have done while
+// Hoppe Auto Resume - the Advanced features page's watch log (v0.6.14): what the open capability would have done while
 // it was watched.
 //
 // While a capability is watched ("Watch first") it is asked wherever it would act, and none of its answers is taken: each

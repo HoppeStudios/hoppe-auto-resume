@@ -1,4 +1,4 @@
-"""Export Agent Auto Resume application artwork from its approved 512 px PNG master."""
+"""Export Hoppe Auto Resume application artwork from its approved 512 px PNG master."""
 from __future__ import annotations
 
 import base64

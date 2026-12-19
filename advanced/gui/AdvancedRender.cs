@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the Advanced features page in the render mode (gui/WindowRender.cs), for the pictures of the
+// Hoppe Auto Resume - the Advanced features page in the render mode (gui/WindowRender.cs), for the pictures of the
 // advanced edition (build/advanced_shots.py).
 //
 // The render mode puts the window in each frame's state as far as the standard window goes - a page, a section, a

@@ -1,4 +1,4 @@
-// Agent Auto Resume - the callout: a notice set apart, as the panel sets one apart.
+// Hoppe Auto Resume - the callout: a notice set apart, as the panel sets one apart.
 
 using System;
 using System.Drawing;

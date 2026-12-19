@@ -145,7 +145,7 @@ class WriterTests(Scratch):
     def test_it_opens_what_the_start_menu_entry_opens_with_the_same_name_and_icon(self):
         paths = config.Paths(self.home)
         make_desktop_shortcut(paths)
-        self.assertEqual([item.name for item in self.desktop.iterdir()], ["Agent Auto Resume.lnk"])
+        self.assertEqual([item.name for item in self.desktop.iterdir()], ["Hoppe Auto Resume.lnk"])
         from codex_auto_resume.commands.install import _what_the_entry_opens
         shortcut.install(**_what_the_entry_opens(paths))
         self.assertEqual(shortcut.shortcut_path().name, self.link.name)
@@ -177,7 +177,7 @@ class WriterTests(Scratch):
         self.assertEqual(link.read_bytes(), before)
 
     def test_another_name_is_never_touched_even_with_its_target_inside(self):
-        link = self.someone_elses(self.window, "Agent Auto Resume - Copy.lnk")
+        link = self.someone_elses(self.window, "Hoppe Auto Resume - Copy.lnk")
         before = link.read_bytes()
         self.assertFalse(shortcut.uninstall_desktop(self.home))
         make_desktop_shortcut(config.Paths(self.home))
@@ -546,7 +546,7 @@ function Ask($place, $make) {
 }
 $out.change_nowhere = (Ask $env:CAR_BARE $true)[0]
 $env:AGENT_AUTO_RESUME_DESKTOP = $env:CAR_MAKE_DESKTOP
-$link = Join-Path $env:CAR_MAKE_DESKTOP 'Agent Auto Resume.lnk'
+$link = Join-Path $env:CAR_MAKE_DESKTOP 'Hoppe Auto Resume.lnk'
 $out.change_made = (Ask $env:CAR_STUB_HOME $true)[0]
 $out.change_made_there = Test-Path -LiteralPath $link
 $out.change_removed = (Ask $env:CAR_STUB_HOME $false)[0]
@@ -621,7 +621,7 @@ function Pump($window, $limit) {
     for ($each = 0; $each -lt 8; $each++) { [System.Windows.Forms.Application]::DoEvents() }
 }
 function Calls() { if (Test-Path -LiteralPath $env:CAR_STUB_LOG) { @(Get-Content -LiteralPath $env:CAR_STUB_LOG).Count } else { 0 } }
-function LinkOf($desktop) { Join-Path $desktop 'Agent Auto Resume.lnk' }
+function LinkOf($desktop) { Join-Path $desktop 'Hoppe Auto Resume.lnk' }
 # .NET, never Get-FileHash: that cmdlet fails to resolve under the CI runner's PSModulePath.
 function Digest($path) { if (-not (Test-Path -LiteralPath $path)) { return '' }
     $sha = [Security.Cryptography.SHA256]::Create()

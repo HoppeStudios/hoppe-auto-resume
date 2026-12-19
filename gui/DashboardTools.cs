@@ -1,4 +1,4 @@
-// Agent Auto Resume - v0.6.11's own Dashboard tools: a task's postponement taken away, a message for one
+// Hoppe Auto Resume - v0.6.11's own Dashboard tools: a task's postponement taken away, a message for one
 // conversation, the log searched, who may open the state folder, and Show me what happens - and v0.6.16-beta.3's
 // words for this time, added once to one waiting task's next continuation.
 //
@@ -871,7 +871,7 @@ namespace AgentAutoResume
                 S("diag.host_app.window", "this window runs inside {app}"),
                 S("diag.host_app.both", "the watcher and this window run inside {app}"),
                 S("diag.host_app.another", "another app"),
-                S("diag.host_app_note", "Windows keeps what runs inside {app} in that app's private view, so what is set up from there - starting at sign-in, the entry in Settings > Apps, notifications - stays in that view, and the watcher may stop when that app closes. Stop the watcher, then open Agent Auto Resume from the Start menu and start it there."));
+                S("diag.host_app_note", "Windows keeps what runs inside {app} in that app's private view, so what is set up from there - starting at sign-in, the entry in Settings > Apps, notifications - stays in that view, and the watcher may stop when that app closes. Stop the watcher, then open Hoppe Auto Resume from the Start menu and start it there."));
             diagHostApp.Text = said[0];
             diagHostNote.Text = said[1];
         }

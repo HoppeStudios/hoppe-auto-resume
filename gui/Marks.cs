@@ -1,4 +1,4 @@
-// Agent Auto Resume - the status light and the mark, drawn as the icon and the popup draw them.
+// Hoppe Auto Resume - the status light and the mark, drawn as the icon and the popup draw them.
 //
 // The same brand tables the notification-area icon's frames are composed from, so the window's
 // light and the icon's are the same light at the same moment in the same cycle.

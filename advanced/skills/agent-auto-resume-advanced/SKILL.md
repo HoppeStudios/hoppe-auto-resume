@@ -4,7 +4,7 @@ description: Explain agent-auto-resume's optional capabilities and how the user 
 ---
 <!-- ADVANCED-EDITION-CODE -->
 
-# Agent Auto Resume optional features
+# Hoppe Auto Resume optional features
 
 These features are included in every Windows installation. A fresh installation has all of them off. If the feature module fails to load (shown as `Advanced - not loaded`), use the repair path described in the agent-auto-resume skill.
 

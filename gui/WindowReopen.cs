@@ -1,4 +1,4 @@
-// Agent Auto Resume - reopening: what the window is told to come back as.
+// Hoppe Auto Resume - reopening: what the window is told to come back as.
 //
 // A window speaks one language and draws one theme in one design. Its words are resolved and its
 // colours decided as it opens, into hundreds of controls, and changing any of them in place would

@@ -1,4 +1,4 @@
-// Starts the Agent Auto Resume MCP server using the runtime that shipped with it.
+// Starts the Hoppe Auto Resume MCP server using the runtime that shipped with it.
 //
 // This exists because of one Codex rule: a plugin's stdio `command` must be a bare
 // executable name or a path contained inside the plugin. An absolute path to our
@@ -54,7 +54,7 @@ namespace AgentAutoResume
             string home = InstallHome();
             if (!ProductIdentity.IsInstalledAt(home))
             {
-                Console.Error.WriteLine("No Agent Auto Resume installation found at " + home);
+                Console.Error.WriteLine("No Hoppe Auto Resume installation found at " + home);
                 return 1;
             }
             string python = RuntimeChoice.Python(home);
@@ -63,7 +63,7 @@ namespace AgentAutoResume
             if (!File.Exists(python) || !Directory.Exists(source))
             {
                 Console.Error.WriteLine(
-                    "Agent Auto Resume is not installed at " + home + "; " +
+                    "Hoppe Auto Resume is not installed at " + home + "; " +
                     "run its installer, then reload the plugin.");
                 return 1;
             }
@@ -112,7 +112,7 @@ namespace AgentAutoResume
             }
             catch (Exception error)
             {
-                Console.Error.WriteLine("Could not start the Agent Auto Resume MCP server: " + error.Message);
+                Console.Error.WriteLine("Could not start the Hoppe Auto Resume MCP server: " + error.Message);
                 return 1;
             }
         }

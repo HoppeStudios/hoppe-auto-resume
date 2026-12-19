@@ -1,4 +1,4 @@
-// Agent Auto Resume - lists, and the clipping that keeps their rows inside the card.
+// Hoppe Auto Resume - lists, and the clipping that keeps their rows inside the card.
 
 using System;
 using System.Collections.Generic;

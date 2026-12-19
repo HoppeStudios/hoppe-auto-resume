@@ -1,6 +1,6 @@
-# Agent Auto Resume roadmap: v0.6.3 → v0.6.28
+# Hoppe Auto Resume roadmap: v0.6.3 → v0.6.28
 
-This is the current development direction for Agent Auto Resume from v0.6.3.
+This is the current development direction for Hoppe Auto Resume from v0.6.3.
 
 This is a **planned roadmap, not a promise**. Details may change as Codex evolves or as testing
 reveals better or safer implementation paths.

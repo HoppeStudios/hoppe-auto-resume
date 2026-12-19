@@ -69,11 +69,11 @@ SELF = Path(__file__).resolve()
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_VALUE = "AgentAutoResume"
 AUMID_KEY = r"Software\Classes\AppUserModelId\AgentAutoResume.Watcher"
-AUMID_DISPLAY_NAME = "Agent Auto Resume"
+AUMID_DISPLAY_NAME = "Hoppe Auto Resume"
 PROTOCOL_KEY = r"Software\Classes\agent-auto-resume"
 PROTOCOL_COMMAND_KEY = PROTOCOL_KEY + r"\shell\open\command"
-START_MENU_ENTRY = Path("Microsoft", "Windows", "Start Menu", "Programs", "Agent Auto Resume.lnk")
-DESKTOP_SHORTCUT = "Agent Auto Resume.lnk"
+START_MENU_ENTRY = Path("Microsoft", "Windows", "Start Menu", "Programs", "Hoppe Auto Resume.lnk")
+DESKTOP_SHORTCUT = "Hoppe Auto Resume.lnk"
 # Where the product puts a shortcut on the Desktop instead of the person's. Windows' known folder ignores USERPROFILE, so
 # this is the one variable of the product's own the run sets: a Desktop in the workspace, as APPDATA is for the Start Menu.
 DESKTOP_ENV = "AGENT_AUTO_RESUME_DESKTOP"
@@ -219,7 +219,7 @@ def child_environment(workspace, base) -> dict:
     """The environment every command of the archive runs in.
 
     Every per-user folder the product writes to points into the workspace, and anything
-    the calling shell set for Agent Auto Resume itself - a home, an engine path - is left
+    the calling shell set for Hoppe Auto Resume itself - a home, an engine path - is left
     behind, so the run is the same on a developer's machine as on a clean runner.
     """
     workspace = Path(workspace)
@@ -445,7 +445,7 @@ def main():
         check("status reads that home", code == 0, out)
         check("optional features are loaded and initially disarmed",
               "optional features: 0 armed" in out, out)
-        check("one product name in the plugin", manifest["interface"]["displayName"] == "Agent Auto Resume")
+        check("one product name in the plugin", manifest["interface"]["displayName"] == "Hoppe Auto Resume")
 
         code, again = cli("--quiet", "install")
         check("installing twice is not an error", code == 0, again)

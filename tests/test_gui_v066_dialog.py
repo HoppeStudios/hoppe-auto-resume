@@ -319,7 +319,7 @@ class DialogTests(unittest.TestCase):
     def test_it_is_a_dialog_of_this_window_rather_than_a_second_window(self):
         for name in ("taken", "notice"):
             with self.subTest(name):
-                self.assertEqual(self.answer[name]["title"], "Agent Auto Resume")
+                self.assertEqual(self.answer[name]["title"], "Hoppe Auto Resume")
                 self.assertFalse(self.answer[name]["box"], "it is not a second button on the taskbar")
                 self.assertTrue(self.answer[name]["owned"], "it belongs to the window that asked")
                 self.assertTrue(self.answer[name]["modal"], "and nothing else in the window can be touched")

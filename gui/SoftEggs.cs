@@ -1,4 +1,4 @@
-// Agent Auto Resume - the version's easter eggs (v0.6.24-beta.2, the owner, 2026-11-16): the run of presses that plays a
+// Hoppe Auto Resume - the version's easter eggs (v0.6.24-beta.2, the owner, 2026-11-16): the run of presses that plays a
 // special one at the sixth (PressRun), which of the three (EggPick), and the confetti - its pieces (ConfettiBurst) and the
 // layered window they fall in, over the Dashboard and never outside it (ConfettiLayer). One press is the light's sweep and
 // the sentence (SettingsForm.VersionPressed); the light's colours are its own (HaloDot.RunColours).

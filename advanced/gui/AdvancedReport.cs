@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the compatibility report's card on the Advanced features page (advanced/gui/AdvancedPage.cs).
+// Hoppe Auto Resume - the compatibility report's card on the Advanced features page (advanced/gui/AdvancedPage.cs).
 //
 // A capability that is an action (the bridge's listing says `kind`) answers at no point and sends nothing to Codex:
 // what it does, a person starts here. Its card follows its statement while it is watched or on - write the report

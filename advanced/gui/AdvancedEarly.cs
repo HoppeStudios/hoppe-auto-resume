@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - early_reset on Pending (v0.6.19, issue #50).
+// Hoppe Auto Resume - early_reset on Pending (v0.6.19, issue #50).
 //
 // While early_reset stands on, what it last did - when it read usage early, what that reading found and whether anything
 // was continued (the status's advanced.early_check, control/earlycheck.py) - is said in Pending's Why it is waiting panel,

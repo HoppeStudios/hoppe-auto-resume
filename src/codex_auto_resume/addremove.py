@@ -31,8 +31,8 @@ from . import startup
 
 UNINSTALL_ROOT = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
 BASE_NAME = "AgentAutoResume"
-PUBLISHER = "ZhangShuo-Master"
-DEFAULT_DISPLAY_NAME = "Agent Auto Resume"
+PUBLISHER = "HoppeStudios"
+DEFAULT_DISPLAY_NAME = "Hoppe Auto Resume"
 # The first version that writes the entry and keeps the uninstaller. The bootstrap, the winget manifests and the tests
 # hold their own copies of this number to it; a hand-over to an older version removes the entry first.
 FIRST_VERSION = "0.6.16"

@@ -649,7 +649,7 @@ def main(argv=None) -> int:
     with zipfile.ZipFile(args.dist / name) as archive:
         manifest = json.loads(archive.read("payload/app/.codex-plugin/plugin.json"))
         if (manifest["version"] != version or manifest["name"] != "agent-auto-resume"
-                or manifest["interface"]["displayName"] != "Agent Auto Resume"):
+                or manifest["interface"]["displayName"] != "Hoppe Auto Resume"):
             raise SystemExit("unexpected application name or version")
         for source, placed in make_release.ADVANCED_TREES:
             base = ROOT / source

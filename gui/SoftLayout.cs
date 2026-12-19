@@ -1,4 +1,4 @@
-// Agent Auto Resume - what holds what: stacks, rows, pages, scrolling, cards and pins.
+// Hoppe Auto Resume - what holds what: stacks, rows, pages, scrolling, cards and pins.
 //
 // The containers the window is arranged with. Each is still the standard control underneath,
 // so keyboard, focus and screen readers behave as they always did; only the painting is ours.

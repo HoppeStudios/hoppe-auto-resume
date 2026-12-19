@@ -237,7 +237,7 @@ class IdentityTests(Made):
 
     def test_names_people_see(self):
         standard = self.files("standard")["defaultLocale"]["PackageName"]
-        self.assertEqual(standard, "Agent Auto Resume")
+        self.assertEqual(standard, "Hoppe Auto Resume")
         entry = self.files("standard")["installer"]["AppsAndFeaturesEntries"][0]
         self.assertEqual(entry["DisplayName"], standard)
         self.assertEqual(entry["Publisher"], self.files("standard")["defaultLocale"]["Publisher"])
@@ -327,7 +327,7 @@ class RefusalTests(unittest.TestCase):
         self.assertIn('"%s"' % wm.UNATTENDED_SWITCH, (ROOT / "build" / "setup" / "Setup.cs").read_text(encoding="utf-8"))
         self.assertIn("[switch]$Silent", (ROOT / "build" / "install" / "install.ps1").read_text(encoding="utf-8"))
         self.assertTrue(addremove.uninstall_command(Path("C:/home"), silent=True).endswith('"' + wm.UNATTENDED_SWITCH + '"'))
-        entry = {"standard": "Agent Auto Resume"}
+        entry = {"standard": "Hoppe Auto Resume"}
         for edition in wm.EDITIONS:
             self.assertEqual(wm.display_name(edition), entry[edition])
         self.assertEqual(wm.PUBLISHER, addremove.PUBLISHER)

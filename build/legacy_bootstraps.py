@@ -48,9 +48,8 @@ if _HERE not in sys.path:
 import make_release  # noqa: E402
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)     # no console window under a parent with none
-# The first release whose bootstrap fetched an archive: v0.5.0 and v0.5.1 have no
-# scripts/bootstrap.ps1 at all.
-FIRST = (1, 0, 0)
+# The first release served by the HoppeStudios fork.
+FIRST = (1, 1, 5)
 # How this project tags a release: vMAJOR.MINOR.PATCH, or a pre-release with -alpha or -beta
 # after it (v0.6.9-alpha, v0.6.11-beta) - the two words scripts/bootstrap.ps1 accepts - and a
 # stage's later pre-releases numbered from 2 to 999 with no leading zero (v0.6.11-beta.2), the
@@ -169,7 +168,7 @@ def _git(root: Path, *arguments: str) -> bytes:
 
 
 def published(root: Path, before: str) -> list[str]:
-    """Every tag from v0.5.2 up to, and not including, the version `before`, oldest first.
+    """Every Hoppe Auto Resume tag from v1.1.5 up to, and not including, the version `before`, oldest first.
 
     A pre-release counts: people install them, and their bootstraps update like any other."""
     tags = _git(root, "tag", "--list", "v*").decode("utf-8").split()
@@ -178,8 +177,8 @@ def published(root: Path, before: str) -> list[str]:
               and order(tag[1:])[:3] >= FIRST and order(tag[1:]) < limit]
     # An upstream clone may contain identically named version tags. Its bootstrap
     # describes a different application and cannot accept our archive.
-    ours = [tag for tag in chosen if json.loads(_git(root, "show", tag + ":.codex-plugin/plugin.json"))["name"]
-            == "agent-auto-resume"]
+    ours = [tag for tag in chosen if json.loads(_git(root, "show", tag + ":.codex-plugin/plugin.json")).get("repository")
+            == make_release.REPOSITORY_URL]
     return sorted(ours, key=lambda tag: order(tag[1:]))
 
 
@@ -288,7 +287,7 @@ def main(argv=None) -> int:
     bootstraps = [lift(ROOT, tag) for tag in tags]
     if not bootstraps:
         if order(release)[:3] != FIRST:
-            raise SystemExit("No earlier Agent Auto Resume tags found; fetch this repository's release tags.")
+            raise SystemExit("No earlier Hoppe Auto Resume tags found; fetch this repository's release tags.")
         # The first independent release checks its archive with its own bootstrap.
         bootstraps.append(Bootstrap("current", (ROOT / "scripts/bootstrap.ps1").read_bytes(),
                                    (ROOT / "scripts/release.json").read_bytes()))

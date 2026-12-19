@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the Advanced features page checking itself, on demand (advanced/gui/AdvancedPage.cs).
+// Hoppe Auto Resume - the Advanced features page checking itself, on demand (advanced/gui/AdvancedPage.cs).
 //
 // Two entry points, as the standard window has LayoutAudit (gui/WindowAudit.cs), and run by
 // advanced/tests/test_advanced_page_*.py (their shared harness is advanced/tests/pagecase.py), never by the window a

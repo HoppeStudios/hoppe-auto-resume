@@ -1,4 +1,4 @@
-// Agent Auto Resume - Diagnostics' own actions: export, stop, logs, repair and update.
+// Hoppe Auto Resume - Diagnostics' own actions: export, stop, logs, repair and update.
 //
 // Each runs a process and reports what it did in words the person can act on, which is why
 // they are together, and apart from the page that shows them.

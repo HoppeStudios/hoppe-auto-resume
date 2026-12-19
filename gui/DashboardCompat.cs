@@ -1,4 +1,4 @@
-// Agent Auto Resume - the compatibility card, and what it is allowed to say.
+// Hoppe Auto Resume - the compatibility card, and what it is allowed to say.
 //
 // Verified, Checked, Compatible and "Failed here" (v0.6.7). The wording each outcome is
 // reported in is here rather than in the page that shows it, because what may be claimed of
@@ -634,7 +634,7 @@ namespace AgentAutoResume
         private string RefusedBecause(string code)
         {
             if (code == "from_the_future") return S("compat.refused.future", "it is dated after this computer's clock");
-            if (code == "from_newer_product") return S("compat.refused.newer", "it needs a newer version of Agent Auto Resume");
+            if (code == "from_newer_product") return S("compat.refused.newer", "it needs a newer version of Hoppe Auto Resume");
             if (code == "rollback") return S("compat.refused.rollback", "it is older than the data already in force");
             if (code == "unreadable" || code == "not_a_json_file") return S("compat.refused.unreadable", "it could not be read");
             if (code == "write_failed") return S("compat.refused.not_saved", "it could not be saved on this computer");

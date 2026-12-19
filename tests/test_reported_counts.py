@@ -171,9 +171,9 @@ class KeptApartTests(unittest.TestCase):
         alone asks for (tests/test_compat_bootstrap_advanced.py): neither is the counts."""
         script = (ROOT / "scripts" / "bootstrap.ps1").read_text(encoding="utf-8")
         addresses = re.findall(r"https://raw\.githubusercontent\.com/[^\s'\"]+", script)
-        self.assertEqual(addresses, ["https://raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/"
+        self.assertEqual(addresses, ["https://raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/"
                                      "main/src/codex_auto_resume/data/codex_compat.json",
-                                     "https://raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/"
+                                     "https://raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/"
                                      "main/advanced/compat/codex_compat_advanced.json"])
         self.assertNotIn("reported.json", script)
         self.assertNotIn("evidence/community", script)

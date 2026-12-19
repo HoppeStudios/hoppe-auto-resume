@@ -377,7 +377,7 @@ class TipCard:
             raise OSError("RegisterClassW")
         try:
             with popup._PerMonitorDpi():
-                self.hwnd = user32.CreateWindowExW(TIP_STYLE, self._class, "Agent Auto Resume", popup.WS_POPUP,
+                self.hwnd = user32.CreateWindowExW(TIP_STYLE, self._class, "Hoppe Auto Resume", popup.WS_POPUP,
                                                    0, 0, 1, 1, None, None, instance, None)
             if not self.hwnd:
                 raise OSError("CreateWindowExW")

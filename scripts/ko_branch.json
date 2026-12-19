@@ -38,7 +38,7 @@
     "docs/EDITIONS.ko.md": "docs/EDITIONS.md",
     "docs/STANDARDS.ko.md": "docs/STANDARDS.md"
   },
-  "english_on_main": "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/",
+  "english_on_main": "https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/",
   "intentionally_english": {
     "AGENTS.md": "Repository engineering and release rules for coding agents working on this Windows fork.",
     "LICENSE": "The authoritative licence text. A translation would be a second licence.",

@@ -68,22 +68,22 @@ TEST_ENTRIES = {"Install.cmd": b"@echo off\r\nexit /b 0\r\n",
 
 # install.ps1's lines in the order a first installation prints them, the bootstrap's -Update before its own, and the
 # uninstall's: what the bar is read from (FlowTests), each one checked against the scripts (ScriptTests).
-INSTALLING = ["", "Agent Auto Resume", "edition: standard", "  [ok] Found Codex", "  Updating program files",
+INSTALLING = ["", "Hoppe Auto Resume", "edition: standard", "  [ok] Found Codex", "  Updating program files",
               "  Stopping the running watcher so the new version takes over", "  [ok] The previous watcher stopped",
               "  Closing the Dashboard so it opens again on the new version", "  [ok] The Dashboard closed",
               "  Copying the program files into place",
               "  [ok] Bundled Python 3.13 (no system Python needed)", "  Registering the Codex plugin",
               "  [ok] Codex plugin installed", "  Setting up the watcher", "    (the setup step's words, in any language)",
               "  Checking the installation", "Installed and running."]
-UPDATING = ["Agent Auto Resume - setting up", "edition: standard",
+UPDATING = ["Hoppe Auto Resume - setting up", "edition: standard",
             "  Asking github.com which release is newest. Nothing is uploaded, and no page is read.",
             "  Downloading v9.9.9 from github.com over HTTPS.", "  [ok] SHA-256 matches the digest pinned in this plugin",
-            "  [ok] Archive contents verified as Agent Auto Resume v9.9.9", "  Installing", "edition: standard",
+            "  [ok] Archive contents verified as Hoppe Auto Resume v9.9.9", "  Installing", "edition: standard",
             "  [ok] Found Codex", "  Updating program files", "  Stopping the running watcher so the new version takes over",
             "  Closing the Dashboard so it opens again on the new version", "  Copying the program files into place",
             "  [ok] Bundled Python 3.13 (no system Python needed)", "  Registering the Codex plugin",
             "  Setting up the watcher", "  Checking the installation", "Updated. Your settings and pending recoveries were kept."]
-REMOVING = ["Agent Auto Resume", "  Closing the Dashboard so its files can be removed", "  [ok] The Dashboard closed",
+REMOVING = ["Hoppe Auto Resume", "  Closing the Dashboard so its files can be removed", "  [ok] The Dashboard closed",
             "  Removing the watcher, autostart, notification identity and Start Menu entry",
             "  Removing the Codex plugin", "  Removing the marketplace this installation registered",
             "  Removing program files", "Removed. Settings and pending recoveries were kept."]
@@ -533,7 +533,7 @@ class FlowTests(unittest.TestCase):
 
     def test_the_window_shows_the_phase_light_it_is_in(self):
         """The window's own light is the one InstallerFlow.Light gives: the acceptance's uninstall finished with it
-        lit (cyan) on "Agent Auto Resume is removed." (the owner, 2026-10-20) - off now, as after a failure, a
+        lit (cyan) on "Hoppe Auto Resume is removed." (the owner, 2026-10-20) - off now, as after a failure, a
         watcher not confirmed running and an installer that could not start; lit only where the watcher was."""
         self.assertEqual(self.answer["window_light"], {
             "confirm": "idle", "removed": "idle", "unconfirmed": "idle", "refused": "idle", "unstarted": "idle",
@@ -708,16 +708,16 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(maintain["window"], ["maintain", 2, "Repair", [True, False]], "Repair is the default")
         self.assertEqual(maintain["window_remove"], ["uninstall", "Next"])
         self.assertEqual(maintain["window_repair"], ["install", "Repair"])
-        self.assertEqual(maintain["finished"], "Agent Auto Resume is repaired.")
+        self.assertEqual(maintain["finished"], "Hoppe Auto Resume is repaired.")
 
     def test_each_code_says_what_it_means(self):
         outcome = self.answer["outcome"]
-        self.assertEqual(outcome["0"], ["Agent Auto Resume is installed.", None])
+        self.assertEqual(outcome["0"], ["Hoppe Auto Resume is installed.", None])
         self.assertEqual(outcome["1"][0], "It did not finish (exit code 1).")
         self.assertIn("other edition", outcome["14"][1])
         self.assertIn("setup program stopped", outcome["43"][1])
         self.assertIn("still working", outcome["-2"][0])
-        self.assertEqual(self.answer["removed"], "Agent Auto Resume is removed.")
+        self.assertEqual(self.answer["removed"], "Hoppe Auto Resume is removed.")
 
 
 def _phase_light_test(name, expected):
@@ -945,7 +945,7 @@ class SourceTests(unittest.TestCase):
         """The bootstrap's -AskFirst stops between its checks of the download and the installer: the changelog's
         folder, the question, and only `install` on its input goes on (`update: later` and 16 otherwise). The
         Dashboard writes the person's answer there, and reads `later` as an update put off, not one that failed."""
-        verified = BOOTSTRAP.index("Ok ('Archive contents verified as Agent Auto Resume v' + $target)")
+        verified = BOOTSTRAP.index("Ok ('Archive contents verified as Hoppe Auto Resume v' + $target)")
         asked = BOOTSTRAP.index("Write-Host ('ask: install v' + $target)")
         self.assertLess(verified, asked)
         self.assertLess(asked, BOOTSTRAP.index("$installer = Join-Path $unpacked 'install\\install.ps1'"))

@@ -205,7 +205,7 @@ class WriteTests(unittest.TestCase):
         self.assertEqual(create[create.index("--repo") + 1], "github.com/" + github.REPOSITORY)
         self.assertEqual(create[create.index("--head") + 1], "%s:%s" % (LOGIN, BRANCH))
         self.assertEqual(create[create.index("--title") + 1], "Compatibility report: %s (%s)" % (VERSION, LOGIN))
-        self.assertIn("Agent Auto Resume 0.6.14-beta (advanced edition)", create[create.index("--body") + 1])
+        self.assertIn("Hoppe Auto Resume 0.6.14-beta (advanced edition)", create[create.index("--body") + 1])
 
     def test_the_file_goes_on_stdin_and_nothing_is_written_to_disk(self):
         """No temporary file, as the reporter's upload.json was: the temporary folder is one of this test's own,

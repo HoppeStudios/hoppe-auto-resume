@@ -1,4 +1,4 @@
-// Agent Auto Resume - Antigravity homes and engine executables in Settings > Advanced.
+// Hoppe Auto Resume - Antigravity homes and engine executables in Settings > Advanced.
 
 using System;
 using System.Collections.Generic;

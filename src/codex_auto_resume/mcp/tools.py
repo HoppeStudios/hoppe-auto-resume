@@ -210,7 +210,7 @@ TOOLS = [
     {
         "name": "open_settings",
         "title": "Open Auto Resume settings",
-        "description": "Show the Agent Auto Resume settings panel, with the current "
+        "description": "Show the Hoppe Auto Resume settings panel, with the current "
                        "status and every option. Read-only: opening it changes nothing.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         "annotations": {"title": "Open Auto Resume settings", "readOnlyHint": True,
@@ -339,7 +339,7 @@ TOOLS = [
                        "here it runs inside Codex. Where Codex ends what its plugins start, "
                        "as Codex 26.915 was measured to, it stops when Codex closes, if not "
                        "sooner; the reply reads that from the job each time and says so. A "
-                       "watcher that outlives Codex is one started from Agent Auto Resume in "
+                       "watcher that outlives Codex is one started from Hoppe Auto Resume in "
                        "the Start menu once Codex has closed, or at Windows sign-in.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
         # Destructive: a watcher the user stopped would start recovering again.
@@ -466,7 +466,7 @@ TOOLS = [
 TOOLS.append({
     "name": "preview_recovery_message",
     "title": "Preview the recovery message",
-    "description": "Show the exact text Agent Auto Resume would send to continue a task after "
+    "description": "Show the exact text Hoppe Auto Resume would send to continue a task after "
                    "an interruption of the given kind, under the current settings or the "
                    "language and style given. Read-only: it saves nothing and sends nothing.",
     "inputSchema": {
@@ -537,7 +537,7 @@ def plugged_tools(declared) -> list:
 
 RESOURCES = [{
     "uri": SETTINGS_UI,
-    "name": "Agent Auto Resume settings",
+    "name": "Hoppe Auto Resume settings",
     "description": "The settings panel shown by open_settings.",
     "mimeType": "text/html+skybridge",
 }]

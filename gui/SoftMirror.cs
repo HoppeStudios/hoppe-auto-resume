@@ -1,4 +1,4 @@
-// Agent Auto Resume - the window mirrored for a language written right to left (v0.6.20).
+// Hoppe Auto Resume - the window mirrored for a language written right to left (v0.6.20).
 //
 // Arabic, Hebrew and Persian read from the right. Such a window is mirrored: what stands at the left in every other
 // language stands at the right - the columns of a table, the buttons of a row, a card's light and its words, a

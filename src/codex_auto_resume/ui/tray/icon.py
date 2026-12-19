@@ -248,7 +248,7 @@ class Tray(MenuMixin, StoredMixin, CardsMixin, ClicksMixin, AnimationMixin):
         # A hidden top-level window, not a message-only one: only a real top-level
         # window hears "TaskbarCreated", which is how the icon comes back after Explorer
         # restarts.
-        self._hwnd = user32.CreateWindowExW(0, klass.lpszClassName, "Agent Auto Resume", 0,
+        self._hwnd = user32.CreateWindowExW(0, klass.lpszClassName, "Hoppe Auto Resume", 0,
                                             0, 0, 0, 0, None, None, instance, None)
         if not self._hwnd:
             raise OSError("CreateWindowExW")

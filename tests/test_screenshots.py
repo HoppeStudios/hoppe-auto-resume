@@ -1725,7 +1725,7 @@ class PopupDrawingTests(unittest.TestCase):
             "    return '%ds' % seconds\n"
             "\n"
             "def tooltip(snapshot):\n"
-            "    return 'Agent Auto Resume'\n")
+            "    return 'Hoppe Auto Resume'\n")
     POPUP_WITH_THE_ICON = (
         "import ctypes\n"
         "from . import brand\n"
@@ -1776,7 +1776,7 @@ class PopupDrawingTests(unittest.TestCase):
             changed[name] = changed[name].replace(old, new, 1)
             with self.subTest(what):
                 self.assertNotEqual(self.digest(changed), before, what + " did not move the digest")
-        changed = dict(moved, **{"tray.py": moved["tray.py"].replace("'Agent Auto Resume'", "'Codex'")})
+        changed = dict(moved, **{"tray.py": moved["tray.py"].replace("'Hoppe Auto Resume'", "'Codex'")})
         self.assertNotEqual(changed["tray.py"], moved["tray.py"])
         self.assertEqual(self.digest(changed), before, "the icon's own tooltip is not the popup's drawing")
 

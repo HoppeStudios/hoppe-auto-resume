@@ -1,5 +1,14 @@
 # Agent Auto Resume changelog
 
+## v1.1.5 — Hoppe Auto Resume
+
+> **Hoppe Auto Resume.** The first HoppeStudios release of the Windows app.
+
+**Kind:** Design changes
+
+- Renamed the Windows app, installer, notifications, and Codex plugin display to Hoppe Auto Resume.
+- Pointed release downloads and support links to HoppeStudios. This is the first HoppeStudios release.
+
 ## v1.1.4 — CI reliability, RTL layout, and test isolation
 
 > **CI reliability, RTL layout, and test isolation.** Fix RTL mirrored control placement, status-header mark rendering, unified single-package audit checks, and Antigravity test isolation for full CI verification.

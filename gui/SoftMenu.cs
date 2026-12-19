@@ -1,4 +1,4 @@
-// Agent Auto Resume - the window's right-click menus, in its own material (v0.6.18).
+// Hoppe Auto Resume - the window's right-click menus, in its own material (v0.6.18).
 //
 // Until v0.6.18 a row's menu was Windows' ToolStrip menu in the window's colours: a square window with Windows' square
 // drop shadow, a band of tint under the item in hand. The owner asked for it in our design (2026-10-22). Now every menu

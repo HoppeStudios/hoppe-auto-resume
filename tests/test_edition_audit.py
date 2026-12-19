@@ -69,7 +69,7 @@ CORE_PYTHON = ["class Plug:\n    edition = 'standard'\n    PLUG_API = 1\n\n    d
 CORE_CSHARP = ["namespace AgentAutoResume { internal sealed partial class SettingsForm {"
                " partial void DashboardBuilt(); string page = \"Overview\"; } }"]
 MANIFEST = {"name": "agent-auto-resume", "version": "0.6.11",
-            "interface": {"displayName": "Agent Auto Resume", "shortDescription": "Auto-resume"}}
+            "interface": {"displayName": "Hoppe Auto Resume", "shortDescription": "Auto-resume"}}
 
 
 def manifest(display: str) -> bytes:
@@ -89,7 +89,7 @@ def pair() -> tuple[dict, dict]:
         "install/install.ps1": ("$package = Join-Path $Src '%s'\r\n" % PACKAGE).encode(),
         audit.WINDOW: b"MZ\x00\x00the standard window\x00Overview",
         "payload/agent-auto-resume.ico": b"\x00\x00\x01\x00an icon",
-        "payload/app/.codex-plugin/plugin.json": manifest("Agent Auto Resume"),
+        "payload/app/.codex-plugin/plugin.json": manifest("Hoppe Auto Resume"),
         "payload/app/src/codex_auto_resume/edition.py": ('ADVANCED_PACKAGE = "%s"\n' % PACKAGE).encode(),
         "payload/app/src/codex_auto_resume/engine.py": b"def tick(view):\n    return view\n",
         "payload/app/src/codex_auto_resume/__init__.py": b"",
@@ -98,7 +98,7 @@ def pair() -> tuple[dict, dict]:
     }
     advanced = dict(standard)
     advanced[audit.WINDOW] = b"MZ\x00\x00the advanced window\x00ArmingPage"
-    advanced["payload/app/.codex-plugin/plugin.json"] = manifest("Agent Auto Resume Advanced")
+    advanced["payload/app/.codex-plugin/plugin.json"] = manifest("Hoppe Auto Resume Advanced")
     advanced["payload/app/src/%s/__init__.py" % PACKAGE] = ADVANCED_FILES["advanced/src/%s/__init__.py" % PACKAGE]
     advanced["payload/app/src/%s/plug.py" % PACKAGE] = PLUG
     advanced["payload/app/skills/%s/SKILL.md" % SKILL] = ADVANCED_FILES["advanced/skills/%s/SKILL.md" % SKILL]
@@ -375,7 +375,7 @@ class FaultTests(unittest.TestCase):
         manifest_entry = "payload/app/.codex-plugin/plugin.json"
         engine = "payload/app/src/codex_auto_resume/engine.py"
         wrong_name = json.loads(self.advanced[manifest_entry])
-        wrong_name["interface"]["displayName"] = "Agent Auto Resume Pro"
+        wrong_name["interface"]["displayName"] = "Hoppe Auto Resume Pro"
         more = json.loads(self.advanced[manifest_entry])
         more["version"] = "0.6.12"
         cases = {
@@ -383,7 +383,7 @@ class FaultTests(unittest.TestCase):
             "differs": ({engine: b"def tick(view):\n    return None\n"},
                         "(f) %s differs in the advanced archive" % engine),
             "display name": ({manifest_entry: json.dumps(wrong_name, indent=2).encode() + b"\n"},
-                             "(f) the advanced manifest's display name is not 'Agent Auto Resume Advanced'"),
+                             "(f) the advanced manifest's display name is not 'Hoppe Auto Resume Advanced'"),
             "more than the name": ({manifest_entry: json.dumps(more, indent=2).encode() + b"\n"},
                                    "(f) the manifests differ in more than the display name"),
             "added elsewhere": ({"payload/app/src/codex_auto_resume/armed.py": b"x = 1\n"},

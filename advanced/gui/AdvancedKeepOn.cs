@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the Advanced features page's Keep it on and Send now (v0.6.14, stage 3b).
+// Hoppe Auto Resume - the Advanced features page's Keep it on and Send now (v0.6.14, stage 3b).
 //
 // Keep it on (the owner's K8): for the open capability, under where it stands, whether it turns itself off when something
 // it relies on goes wrong, and what it noted instead where it is kept on - and three buttons, each shown where it can

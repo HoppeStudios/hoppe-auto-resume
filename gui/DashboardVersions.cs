@@ -1,4 +1,4 @@
-// Agent Auto Resume - Diagnostics' Install another version... (v0.6.12): this repository's versions, in
+// Hoppe Auto Resume - Diagnostics' Install another version... (v0.6.12): this repository's versions, in
 // either edition, each offered or refused with its reason, and the one a person picks installed in place of
 // the one they have.
 //
@@ -391,7 +391,7 @@ namespace AgentAutoResume
         {
             bool older = HasWord(row, "older"), convert = HasWord(row, "convert3");
             var text = new List<string>();
-            text.Add("Agent Auto Resume  " + Mirror.Embed("v" + listed[0]) + " → " + Mirror.Embed("v" + row[0]) + "?");
+            text.Add("Hoppe Auto Resume  " + Mirror.Embed("v" + listed[0]) + " → " + Mirror.Embed("v" + row[0]) + "?");
             if (HasWord(row, "prerelease"))
                 text.Add(S("pick.confirm.prerelease", "It is a pre-release: published before its release is finished, and tested less than a release."));
             if (older)

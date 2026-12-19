@@ -184,7 +184,7 @@ class BuildTests(unittest.TestCase):
 
     def test_the_one_installer_uses_the_product_name(self):
         self.assertEqual(self.exe.name, "AgentAutoResume-Setup-v9.9.9.exe")
-        self.assertIn("Agent Auto Resume setup".encode("utf-16-le"), self.image)
+        self.assertIn("Hoppe Auto Resume setup".encode("utf-16-le"), self.image)
         self.assertNotIn("(Advanced edition)".encode("utf-16-le"), self.image)
         self.assertNotIn("(Standard edition)".encode("utf-16-le"), self.image)
         with self.assertRaises(ValueError):
@@ -624,7 +624,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(set(make_setup.NAMES), {"standard"})
 
 
-RELEASES = "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases"
+RELEASES = "https://github.com/HoppeStudios/hoppe-auto-resume/releases"
 LATEST = RELEASES + "/latest"
 # The first release published with the setup programs.
 SETUP_SINCE = (0, 6, 11)

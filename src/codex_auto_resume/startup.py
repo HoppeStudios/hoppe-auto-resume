@@ -192,7 +192,7 @@ PROTOCOL_COMMAND_KEY = PROTOCOL_KEY + r"\shell\open\command"
 # unregistered, and this registration is what supplies the display name and icon.
 AUMID = "AgentAutoResume.Watcher"
 AUMID_KEY = r"Software\Classes\AppUserModelId\%s" % AUMID
-AUMID_DISPLAY_NAME = "Agent Auto Resume"
+AUMID_DISPLAY_NAME = "Hoppe Auto Resume"
 
 
 def aumid_registration() -> dict | None:
@@ -300,7 +300,7 @@ def install_protocol(command: str) -> bool:
         return False
     try:
         with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, PROTOCOL_KEY, 0, winreg.KEY_SET_VALUE) as key:
-            winreg.SetValueEx(key, "", 0, winreg.REG_SZ, "URL:Agent Auto Resume")
+            winreg.SetValueEx(key, "", 0, winreg.REG_SZ, "URL:Hoppe Auto Resume")
             winreg.SetValueEx(key, "URL Protocol", 0, winreg.REG_SZ, "")
         with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, PROTOCOL_COMMAND_KEY, 0, winreg.KEY_SET_VALUE) as key:
             winreg.SetValueEx(key, "", 0, winreg.REG_SZ, command)

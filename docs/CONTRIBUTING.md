@@ -52,9 +52,9 @@ a shallow clone has none, which is why CI checks out the full history).
 and `tests/test_gui_json.py` need the in-box C# compiler.
 
 What a green run does and does not establish is set out capability by capability in
-[`docs/FEATURE_MATRIX.md`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/FEATURE_MATRIX.md), and the checks
+[`docs/FEATURE_MATRIX.md`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/FEATURE_MATRIX.md), and the checks
 no suite can make - a real install, a real interruption, a real send - are the procedure in
-[`docs/LIVE_ACCEPTANCE.md`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/LIVE_ACCEPTANCE.md).
+[`docs/LIVE_ACCEPTANCE.md`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/LIVE_ACCEPTANCE.md).
 
 ### In parts
 
@@ -216,7 +216,7 @@ compiler, which is why `make_gui.ps1` prints it, and on the Python that writes t
 ### Changing anything visual
 
 Colours, the icon and the generated files that carry them are covered in
-[`docs/BRAND.md`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/BRAND.md).
+[`docs/BRAND.md`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/BRAND.md).
 The short version: the palette lives in `src/codex_auto_resume/brand/`, `gui/Brand.cs`
 and `assets/brand/icon.svg` are generated from it, and `tests/test_brand.py` regenerates
 both and compares. Do not write a colour literal into the window or the panel stylesheet.

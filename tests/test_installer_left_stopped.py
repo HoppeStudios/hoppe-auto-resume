@@ -1,7 +1,7 @@
 """v0.6.23 acceptance G1: the setup program run over an older installation, with the watcher not running before it.
 
 What the acceptance saw: the advanced setup program, run through explorer over v0.6.23-beta.2 in Korean, offered
-업데이트 on its Options page, and then its progress title read "설치 중" and its Finish page "Agent Auto Resume이
+업데이트 on its Options page, and then its progress title read "설치 중" and its Finish page "Hoppe Auto Resume이
 설치되었습니다" - a setup program's window is Mode Install over an installation (InstallerFlow.Upgrade), and only the
 Dashboard's own update is Mode Update, which the words were chosen by. The watcher, down before the update, was left
 stopped by the v0.6.16 rule (setup --watcher-was-stopped), and setup said so mid-log, yet install.ps1's last word ended
@@ -144,7 +144,7 @@ class LastWordTests(unittest.TestCase):
         said = self.last_word(True)
         self.assertIn("Updated. Your settings and pending recoveries were kept.", said)
         self.assertIn("The watcher was not running before this update, so it was left stopped; nothing is being watched yet.", said)
-        self.assertIn("Open Start Menu > Agent Auto Resume and use Start watcher, or use Start watcher on the Dashboard.", said)
+        self.assertIn("Open Start Menu > Hoppe Auto Resume and use Start watcher, or use Start watcher on the Dashboard.", said)
         self.assertNotIn("Nothing else to do.", said)
         # The line the setup window reads for its Finish page.
         self.assertTrue(any(line.strip().startswith(left_stopped_line()) for line in said.splitlines()))
@@ -261,15 +261,15 @@ class WindowWordsTests(unittest.TestCase):
 
     def test_an_update_over_an_older_installation_says_updating_and_updated(self):
         """The acceptance's G1: v0.6.23-beta.2 -> v0.6.23 through the setup program said 설치 중 / 설치되었습니다."""
-        self.assertEqual(self.answer["older"], ["Updating", "Agent Auto Resume is updated."])
+        self.assertEqual(self.answer["older"], ["Updating", "Hoppe Auto Resume is updated."])
         # Another version than the one there, either way, and one that cannot be read: the Options page's Update.
-        self.assertEqual(self.answer["newer"], ["Updating", "Agent Auto Resume is updated."])
-        self.assertEqual(self.answer["unreadable"], ["Updating", "Agent Auto Resume is updated."])
+        self.assertEqual(self.answer["newer"], ["Updating", "Hoppe Auto Resume is updated."])
+        self.assertEqual(self.answer["unreadable"], ["Updating", "Hoppe Auto Resume is updated."])
 
     def test_the_other_ways_keep_their_words(self):
-        self.assertEqual(self.answer["first"], ["Installing", "Agent Auto Resume is installed."])
-        self.assertEqual(self.answer["repair"], ["Repairing", "Agent Auto Resume is repaired."])
-        self.assertEqual(self.answer["edition_change"], ["Installing", "Agent Auto Resume is installed."],
+        self.assertEqual(self.answer["first"], ["Installing", "Hoppe Auto Resume is installed."])
+        self.assertEqual(self.answer["repair"], ["Repairing", "Hoppe Auto Resume is repaired."])
+        self.assertEqual(self.answer["edition_change"], ["Installing", "Hoppe Auto Resume is installed."],
                          "an edition change installs the other edition, and says so")
         self.assertEqual(self.answer["dashboard_update"], ["Updating", "Updated to v9.9.9"])
         self.assertEqual(self.answer["updates_installed"],
@@ -279,12 +279,12 @@ class WindowWordsTests(unittest.TestCase):
         english = json.loads((LOCALES / "en.json").read_text(encoding="utf-8"))["installer.done.left_stopped"]
         korean = json.loads((LOCALES / "ko.json").read_text(encoding="utf-8"))["installer.done.left_stopped"]
         rows = self.answer["left_en"]["rows"]
-        self.assertEqual(rows[0], "Agent Auto Resume is updated.")
+        self.assertEqual(rows[0], "Hoppe Auto Resume is updated.")
         self.assertIn(english, rows, "under the headline")
         self.assertLess(rows.index("Exit code: 0"), rows.index(english))
         self.assertEqual(self.answer["left_en"]["light"], "idle", "nothing is being watched")
         self.assertIn(korean, self.answer["left_ko"]["rows"])
-        self.assertEqual(self.answer["left_ko"]["rows"][0], "Agent Auto Resume이 업데이트되었습니다.")
+        self.assertEqual(self.answer["left_ko"]["rows"][0], "Hoppe Auto Resume이 업데이트되었습니다.")
         # The Dashboard's own update reads install.ps1's last word alike.
         self.assertIn(english, self.answer["dashboard_left"]["rows"])
         self.assertEqual(self.answer["dashboard_left"]["light"], "idle")

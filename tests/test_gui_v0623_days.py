@@ -126,7 +126,7 @@ class IconTests(unittest.TestCase):
         self.assertEqual(IconFrames(32, look=None).ground, IconFrames(32).ground)
 
     def test_custom_artwork_stays_intact_below_motif_size(self):
-        """Agent Auto Resume renders custom raster artwork instead of upstream's flat procedural blue body,
+        """Hoppe Auto Resume renders custom raster artwork instead of upstream's flat procedural blue body,
         so sizes below brand.MOTIF_LEAST (24 px) preserve the original icon pixels untouched while 24 px and
         above apply each day's motif in both Python (ui/tray/motion.py) and C# (gui/SoftDays.cs)."""
         plain = IconFrames(16, look=None)

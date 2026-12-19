@@ -219,7 +219,7 @@ class EditionBuildTests(unittest.TestCase):
         manifest = json.loads(self.entries[edition_audit.MANIFEST])
         self.assertEqual(manifest["name"], "agent-auto-resume")
         self.assertEqual(manifest["version"], self.builder.version())
-        self.assertEqual(manifest["interface"]["displayName"], "Agent Auto Resume")
+        self.assertEqual(manifest["interface"]["displayName"], "Hoppe Auto Resume")
         self.assertEqual(manifest["mcpServers"], "./.mcp.json")
 
     def test_each_edition_ships_its_own_window_and_the_one_launcher(self):

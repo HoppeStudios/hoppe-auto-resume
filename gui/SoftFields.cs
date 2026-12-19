@@ -1,4 +1,4 @@
-// Agent Auto Resume - the controls a person acts on: buttons, checks, numbers, choices, text.
+// Hoppe Auto Resume - the controls a person acts on: buttons, checks, numbers, choices, text.
 //
 // A Button is still a Button, a check box a CheckBox and a choice a RadioButton. Only the
 // painting is ours, which is what keeps the keyboard and the screen reader working.

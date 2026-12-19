@@ -1,4 +1,4 @@
-// Agent Auto Resume - v0.6.19's compatibility report from this PC, on Diagnostics: the bridge's `own-report`
+// Hoppe Auto Resume - v0.6.19's compatibility report from this PC, on Diagnostics: the bridge's `own-report`
 // (ownreport/) written from this PC's own records - every Codex version the product's log names, each counted by the
 // project's rule as worked, failed, neither or both - shown whole with its SHA-256 in a read-only well, with Copy
 // report, Write again and Close. Nothing here sends anything, and nothing is kept: Export diagnostics puts a copy

@@ -1,4 +1,4 @@
-// Agent Auto Resume - the window's vocabulary: its theme, its colours, its sizes and its motion.
+// Hoppe Auto Resume - the window's vocabulary: its theme, its colours, its sizes and its motion.
 //
 // Everything below is read from gui/Brand.cs, which is generated from the Python palette, so
 // this window, the panel in Codex and the notification-area popup cannot end up different

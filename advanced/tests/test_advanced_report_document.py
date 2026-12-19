@@ -66,7 +66,7 @@ class AssemblyTests(unittest.TestCase):
                     self.assertEqual(json.dumps(written[field]), json.dumps(value))
                 self.assertEqual(written["recorded_at"], "2026-09-30T12:00:00Z")
                 self.assertEqual(written["recorded_by"],
-                                 "Agent Auto Resume 0.6.14-beta (advanced edition), on a contributor's Windows machine")
+                                 "Hoppe Auto Resume 0.6.14-beta (advanced edition), on a contributor's Windows machine")
                 self.assertEqual(written["reporter"], {"github_login": "ExampleUser", "tool": "agent-auto-resume",
                                                        "tool_version": VERSION, "product_version": VERSION,
                                                        "windows": WINDOWS})
@@ -117,7 +117,7 @@ class LoginTests(unittest.TestCase):
                             ("a" * 40, DocumentRefusal.LOGIN_INVALID), ("two words", DocumentRefusal.LOGIN_INVALID),
                             (None, DocumentRefusal.LOGIN_INVALID), ("dou--ble", DocumentRefusal.LOGIN_INVALID),
                             ("nul", DocumentRefusal.LOGIN_RESERVED), ("COM1", DocumentRefusal.LOGIN_RESERVED),
-                            ("ZhangShuo-Master", DocumentRefusal.LOGIN_OWNER),
+                            ("HoppeStudios", DocumentRefusal.LOGIN_OWNER),
                             ("zhangshuo-master", DocumentRefusal.LOGIN_OWNER)):
             with self.subTest(login=login):
                 with self.assertRaises(document.DocumentRefused) as raised:

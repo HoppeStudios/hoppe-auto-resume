@@ -400,7 +400,7 @@ class HandoverRunTests(unittest.TestCase):
     def test_a_python_shaped_archive_without_the_marker_is_installed_as_before(self):
         code, output = self.run_it(ArchivePath=str(self.archive(python=True, marker=None)), NoStartup=True)
         self.assertEqual(code, 0, output[-2000:])
-        self.assertIn("Archive contents verified as Agent Auto Resume v9.9.9", output)
+        self.assertIn("Archive contents verified as Hoppe Auto Resume v9.9.9", output)
         self.assertIn("  Installing", output)
         for word in ("setup program", "handover", "Handing over"):
             self.assertNotIn(word, output)
@@ -416,7 +416,7 @@ class HandoverRunTests(unittest.TestCase):
     def test_a_python_shaped_archive_with_the_marker_passes_test_archive_then_hands_over(self):
         code, output = self.run_it(ArchivePath=str(self.archive(python=True)))
         self.assertEqual(code, 17, output[-2000:])
-        verified = output.index("Archive contents verified as Agent Auto Resume v9.9.9")
+        verified = output.index("Archive contents verified as Hoppe Auto Resume v9.9.9")
         self.assertLess(verified, output.index("Handing over to the setup program of v9.9.9"))
         self.assertFalse(self.installed.exists(), "the marker wins: install.ps1 is not run")
         self.assertEqual(self.handed_over()["arguments"], ["-Handover", "install", "-Edition", "standard"])

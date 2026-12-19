@@ -233,7 +233,7 @@ class WriteTests(ReportCase):
         with mock.patch.object(records, "read") as read:
             for login, code in (("not a login", "login_invalid"), ("-dash", "login_invalid"), (None, "login_invalid"),
                                 ("COM1", "login_reserved"), ("nul", "login_reserved"),
-                                ("ZhangShuo-Master", "login_owner")):
+                                ("HoppeStudios", "login_owner")):
                 with self.subTest(login):
                     self.refused(self.bridge(BUILD, {"login": login}), code)
             read.assert_not_called()

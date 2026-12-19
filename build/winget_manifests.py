@@ -47,7 +47,7 @@ import make_setup  # noqa: E402  (the Setup programs' file names)
 SCHEMA = "1.12.0"
 # The publisher segment of both package identifiers: the GitHub owner the product is published under, which is
 # also the author in the plugin manifest and the Publisher field below. A segment may hold a hyphen.
-PUBLISHER = "ZhangShuo-Master"
+PUBLISHER = "HoppeStudios"
 # The first version whose Setup program installs without anyone answering: its Install.cmd and Uninstall.cmd read
 # UNATTENDED_SWITCH and ask nothing and wait for no key, and the installation keeps the entry in Add or remove
 # programs that `winget list`, `upgrade` and `uninstall` find it by (src/codex_auto_resume/addremove.py).

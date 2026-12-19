@@ -1,4 +1,4 @@
-// Agent Auto Resume - the installer window's steps and choices, apart from any window.
+// Hoppe Auto Resume - the installer window's steps and choices, apart from any window.
 //
 // The setup programs (build/setup/Setup.cs), the Dashboard's update and the entry in Add or remove programs
 // all show one window (InstallerWindow). What it asks, which switches each answer becomes, how far along the
@@ -386,7 +386,7 @@ namespace AgentAutoResume
     /// a target inside the installation. Any other shortcut there is the person's.
     internal static class DesktopShortcut
     {
-        internal const string FileName = "Agent Auto Resume.lnk";
+        internal const string FileName = "Hoppe Auto Resume.lnk";
         internal const string FolderVariable = "AGENT_AUTO_RESUME_DESKTOP";
         /// The lines install.ps1 says of a shortcut it could not make, which the Finish page repeats.
         internal const string FailedLine = "[!]  The desktop shortcut could not be changed";
@@ -1110,9 +1110,9 @@ namespace AgentAutoResume
         {
             if (code == 0)
             {
-                if (mode == InstallerFlow.Uninstall) return Say("installer.done.removed", "Agent Auto Resume is removed.");
-                if (mode == InstallerFlow.Update) return Say("installer.done.updated", "Agent Auto Resume is updated.");
-                return Say("installer.done.installed", "Agent Auto Resume is installed.");
+                if (mode == InstallerFlow.Uninstall) return Say("installer.done.removed", "Hoppe Auto Resume is removed.");
+                if (mode == InstallerFlow.Update) return Say("installer.done.updated", "Hoppe Auto Resume is updated.");
+                return Say("installer.done.installed", "Hoppe Auto Resume is installed.");
             }
             if (code == InstallerFlow.StillRunning && mode == InstallerFlow.Uninstall)
                 return Say("installer.done.still_removing", "It is taking longer than usual and is still working in the background. It finishes by itself, and there is nothing more to do.");

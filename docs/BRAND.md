@@ -1,4 +1,4 @@
-# Agent Auto Resume artwork
+# Hoppe Auto Resume artwork
 
 The 512 px source is [agent-auto-resume.png](../assets/agent-auto-resume.png). Run `python assets/make_icon.py` with Pillow installed to export the Windows ICO and plugin logos. Run `python build/make_brand.py` to embed the matching taskbar frames. Both the tray and taskbar animate the gold indicator in the same artwork. The remaining design notes describe the inherited UI palette and its history.
 
@@ -651,7 +651,7 @@ the ring rather than floating beside it.
   sentence shown in the Dashboard and in the panel names the surfaces it means rather than saying
   "this window", which is right only where the window is the one saying it; the title bar and the
   Start Menu entry keep the product's name. Until v0.6.10 it was also the Windows Dashboard, the
-  Agent Auto Resume window and the settings window, and the icon's menu said Open Codex Auto
+  Hoppe Auto Resume window and the settings window, and the icon's menu said Open Codex Auto
   Resume. A task's switch is **Auto-resume** in the Dashboard, the panel and the popup, which
   offered it as two longer sentences of its own; the popup's rows count down to the Next check
   its summary names, where they said Next try. That is as far as the words were made one: each

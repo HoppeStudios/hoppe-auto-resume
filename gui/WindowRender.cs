@@ -1,4 +1,4 @@
-// Agent Auto Resume - the render mode: the window drawing frames of itself, offscreen, for the documentation's
+// Hoppe Auto Resume - the render mode: the window drawing frames of itself, offscreen, for the documentation's
 // motion pictures (build/make_motion.py).
 //
 // Never a window a person opens: it runs only when build/motion_window.py names a render job in

@@ -225,7 +225,7 @@ $AllowedHosts = @('github.com', 'objects.githubusercontent.com', 'release-assets
 # about this machine in it. It is the bundled registry file, as it stands on main, where
 # every change is a reviewed commit the tests validated before it could be served. Its host
 # is allowed for this fetch alone - the archive's list above does not grow.
-$CompatibilityUrl = 'https://raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/main/src/codex_auto_resume/data/codex_compat.json'
+$CompatibilityUrl = 'https://raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/main/src/codex_auto_resume/data/codex_compat.json'
 $CompatibilityHosts = @('raw.githubusercontent.com')
 # The validator's own cap. A larger download is refused before Python is started.
 $CompatibilityMaxBytes = 262144
@@ -234,7 +234,7 @@ $CompatibilityMaxBytes = 262144
 # older releases run - never changes for it. Asked for at the same two moments as the standard data, by the same rules,
 # and only for an installation Get-Edition finds the advanced edition (Update-AdvancedCompatibilityData); a standard one
 # never builds a second request.
-$AdvancedCompatibilityUrl = 'https://raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/main/advanced/compat/codex_compat_advanced.json'
+$AdvancedCompatibilityUrl = 'https://raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/main/advanced/compat/codex_compat_advanced.json'
 
 # The refresh that rides on an update check shares that check's time. The settings window
 # waits 120 s for -CheckOnly (gui/DashboardMaintenance.cs, CheckMilliseconds) and calls anything slower
@@ -677,7 +677,7 @@ function Release-PickLockForRunOutside {
     <#
         The install lock a pick holds, let go of just before the installer runs - where that installer will relaunch
         itself outside another app's private view (v0.6.23 audit, N6). The relaunched copy is another process, and its
-        WaitOne(0) on a mutex this process owns fails: "Another Agent Auto Resume installation is already running", so a
+        WaitOne(0) on a mutex this process owns fails: "Another Hoppe Auto Resume installation is already running", so a
         pick from inside the Codex app or Claude desktop could never succeed. Where the installer runs here, on this
         thread, it takes the lock again as its owner, and the lock is kept to the end as before. Returns whether the lock
         is still held.
@@ -2381,7 +2381,7 @@ $progressLines = $env:AGENT_AUTO_RESUME_PROGRESS_LINES -ceq '1'
 $env:AGENT_AUTO_RESUME_PROGRESS_LINES = $null
 
 Write-Host ''
-Write-Host 'Agent Auto Resume - setting up'
+Write-Host 'Hoppe Auto Resume - setting up'
 Write-Host ''
 
 # Not $version: PowerShell's names ignore case, and that one would overwrite -Version.
@@ -2396,7 +2396,7 @@ if ([string]::IsNullOrWhiteSpace($installHome)) {
 # Check product identity before invoking any installed code (including an old uninstaller).
 foreach ($folder in @($InstallHome, (Join-Path $InstallHome 'config'), (Join-Path $InstallHome 'logs'))) {
     if (Test-Path -LiteralPath (Join-Path $folder '.owned-by-codex-auto-resume')) {
-        throw 'This location belongs to Codex Auto Resume. Choose a separate Agent Auto Resume directory.'
+        throw 'This location belongs to Codex Auto Resume. Choose a separate Hoppe Auto Resume directory.'
     }
 }
 foreach ($relative in @('.codex-plugin\plugin.json', 'app\.codex-plugin\plugin.json', 'runtime.json')) {
@@ -2814,7 +2814,7 @@ if ($null -ne $standing -and $standing -ge 0 -and -not $Force) {
     try { $held = $lock.WaitOne(0) }
     catch [System.Threading.AbandonedMutexException] { $held = $true }
     if (-not $held) {
-        Fail 'Another Agent Auto Resume installation is already running.'
+        Fail 'Another Hoppe Auto Resume installation is already running.'
         Step 'Wait for it to finish, then try again.'
         exit 1
     }
@@ -2914,7 +2914,7 @@ try {
     $handover = Read-SetupHandover -Zip $zip -Version $target -Edition $targetEdition
     if ($null -eq $handover -or $handover.Python) {
         Test-Archive -Zip $zip -Version $target -Edition $targetEdition
-        Ok ('Archive contents verified as Agent Auto Resume v' + $target)
+        Ok ('Archive contents verified as Hoppe Auto Resume v' + $target)
     }
     if ($handover) { Ok ('The archive asks to be installed by its own setup program, ' + $handover.Setup) }
 
@@ -2981,7 +2981,7 @@ try {
         try { $pickHeld = $pickLock.WaitOne(0) }
         catch [System.Threading.AbandonedMutexException] { $pickHeld = $true }
         if (-not $pickHeld) {
-            Fail 'Another Agent Auto Resume installation is already running.'
+            Fail 'Another Hoppe Auto Resume installation is already running.'
             Write-Host 'pick: refused busy'
             Step 'Nothing was installed, and nothing was changed.'
             exit $ExitPickRefused

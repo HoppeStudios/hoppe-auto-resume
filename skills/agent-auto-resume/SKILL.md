@@ -3,7 +3,7 @@ name: agent-auto-resume
 description: Set up, inspect and control automatic recovery of Codex tasks interrupted by a usage limit or a temporary failure on Windows. Use for requests like enable/disable auto resume, show auto resume status, show pending auto resumes, cancel auto resume for a task, start it at Windows sign-in, or uninstall it.
 ---
 
-# Agent Auto Resume
+# Hoppe Auto Resume
 
 Controls a small local watcher that resumes the exact Codex conversation a usage limit
 interrupted, once the limit resets. This skill is a front end: every command below calls
@@ -89,7 +89,7 @@ happens, and do not suggest turning either off.
 If they would rather do it themselves, the same archive is on the project's GitHub
 releases page and the ZIP contains `Install.cmd`. `Install.cmd` does not check the archive
 it came in, so tell them to verify the ZIP before extracting it, as described in
-https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md.
+https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md.
 Never state a digest yourself.
 
 If it reports that it could not download, say so and stop. Do not look for another
@@ -167,7 +167,7 @@ Report what the command actually printed. Useful fields from `status` and `pendi
   inside Codex; where Codex ends what its plugins start, as Codex 26.915 was measured to, it
   stops when Codex closes, if not sooner, and the reply reads that from the job each time. When
   the reply says so (`ends_with_codex`), pass it on with the way out it names: once Codex has
-  closed, open Agent Auto Resume from the Start menu and start it there, or turn on Run at
+  closed, open Hoppe Auto Resume from the Start menu and start it there, or turn on Run at
   Windows sign-in in the Dashboard. Not a Dashboard opened from that watcher's own icon: it is
   inside Codex's job too. `unknown` means the check itself could not answer; do not report it
   as running, and offer `doctor`.
@@ -313,7 +313,7 @@ validator, so a value set in one is the value the others show:
 - `open_settings` — the panel, in this conversation. Best when the user wants to look.
 - `update_settings` — one or more named settings. Only the named ones change, and it accepts
   only the settings described below.
-- **Start Menu → Agent Auto Resume** — a standalone window that works with Codex closed. It
+- **Start Menu → Hoppe Auto Resume** — a standalone window that works with Codex closed. It
   has six pages: Overview, Pending, History, Statistics, Diagnostics and Settings. Its
   Diagnostics page is where "Export diagnostics..." lives, which writes a redacted JSON file
   the user can read before sending it anywhere; no tool and none of the commands above do
@@ -388,7 +388,7 @@ be switched off on the Dashboard's Settings page.
 
 Do not offer to build any other interface. There is no checkbox inside the Codex usage-limit
 notice and none can be added through the Codex plugin API; see
-https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/PLUGIN.md if asked
+https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/PLUGIN.md if asked
 why.
 
 ## What it does and does not do

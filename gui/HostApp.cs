@@ -1,4 +1,4 @@
-// Agent Auto Resume - whether this program runs inside another app's private view of Windows, the way out of it, and
+// Hoppe Auto Resume - whether this program runs inside another app's private view of Windows, the way out of it, and
 // a window brought to the front when a person asked for it (v0.6.17).
 //
 // A process descended from an MSIX app - the Codex app (OpenAI.Codex), Claude desktop - writes HKCU and %APPDATA% into

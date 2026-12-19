@@ -1,5 +1,7 @@
 # Verifying a release
 
+HoppeStudios releases start at v1.1.5. The first release was built locally. Use its SHA-256 files and the ZIP digest pinned on `main` for verification. The GitHub Actions attestation steps apply only to releases that publish an attestation. Earlier release and build observations below describe the upstream project. The upstream archives and their checksums are available from the [upstream releases](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases).
+
 How to check that the setup program or the archive you are about to install is the one this
 project published, what the Codex plugin checks for you, how to rebuild a release yourself, and
 what none of that covers.
@@ -12,7 +14,7 @@ Each release provides a Windows setup program and the ZIP it embeds. Each downlo
 `AgentAutoResume-vX.Y.Z-win-x64.zip` byte for byte, unpacks it into a new folder of its own in
 your temporary folder, runs that archive's `Install.cmd` there and removes the folder. So checking
 the setup program is checking what it carries. From the
-[releases page](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases), download
+[releases page](https://github.com/HoppeStudios/hoppe-auto-resume/releases), download
 it and the `.sha256` file published beside it. Do not run it yet. In PowerShell, in the folder you
 saved them to:
 
@@ -29,8 +31,8 @@ saved them to:
 
    ```powershell
    gh attestation verify .\AgentAutoResume-Setup-vX.Y.Z.exe `
-       --repo ZhangShuo-Master/Agent-auto-resume-windows `
-       --signer-workflow ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml `
+       --repo HoppeStudios/hoppe-auto-resume `
+       --signer-workflow HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml `
        --source-ref refs/tags/vX.Y.Z
    ```
 
@@ -54,7 +56,7 @@ none; its archive is checked as below.
 
 ## Before you extract a downloaded archive
 
-From the [releases page](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases),
+From the [releases page](https://github.com/HoppeStudios/hoppe-auto-resume/releases),
 download `AgentAutoResume-vX.Y.Z-win-x64.zip` and the `.sha256` file published beside it.
 Do not extract anything yet. In PowerShell, in the folder you saved them to:
 
@@ -79,7 +81,7 @@ Do not extract anything yet. In PowerShell, in the folder you saved them to:
    the file it stores. It should be the same value.
 
 3. **Compare it with the digest pinned for that version on `main`.** Open
-   [`scripts/release.json` on the main branch](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json)
+   [`scripts/release.json` on the main branch](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json)
    and find the version, without its leading `v`, in the `sha256` table. A version
    is pinned in both tables in the same commit. Then:
 
@@ -97,8 +99,8 @@ Do not extract anything yet. In PowerShell, in the folder you saved them to:
 
    ```powershell
    gh attestation verify .\AgentAutoResume-vX.Y.Z-win-x64.zip `
-       --repo ZhangShuo-Master/Agent-auto-resume-windows `
-       --signer-workflow ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml `
+       --repo HoppeStudios/hoppe-auto-resume `
+       --signer-workflow HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml `
        --source-ref refs/tags/vX.Y.Z
    ```
 
@@ -124,13 +126,13 @@ Do not extract anything yet. In PowerShell, in the folder you saved them to:
    py -3 -m venv .\sigstore-venv
    .\sigstore-venv\Scripts\python.exe -m pip install sigstore
    $digest = (Get-FileHash .\AgentAutoResume-vX.Y.Z-win-x64.zip -Algorithm SHA256).Hash.ToLower()
-   $url = "https://api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/attestations/sha256:$digest"
+   $url = "https://api.github.com/repos/HoppeStudios/hoppe-auto-resume/attestations/sha256:$digest"
    (Invoke-WebRequest $url -UseBasicParsing).Content |
        ConvertFrom-Json | ForEach-Object { $_.attestations[0].bundle } |
        ConvertTo-Json -Depth 40 | Set-Content bundle.sigstore.json -Encoding utf8
    .\sigstore-venv\Scripts\python.exe -m sigstore verify identity `
        --bundle bundle.sigstore.json `
-       --cert-identity "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml@refs/tags/vX.Y.Z" `
+       --cert-identity "https://github.com/HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml@refs/tags/vX.Y.Z" `
        --cert-oidc-issuer "https://token.actions.githubusercontent.com" `
        .\AgentAutoResume-vX.Y.Z-win-x64.zip
    ```
@@ -313,7 +315,7 @@ of its bytes, and an existing working tree may have been checked out under diffe
 settings (see [below](#how-the-build-is-made-reproducible)).
 
 ```powershell
-git clone --branch vX.Y.Z --depth 1 https://github.com/ZhangShuo-Master/Agent-auto-resume-windows.git
+git clone --branch vX.Y.Z --depth 1 https://github.com/HoppeStudios/hoppe-auto-resume.git
 cd agent-auto-resume-windows
 git rev-parse HEAD
 powershell -ExecutionPolicy Bypass -File build/make_gui.ps1

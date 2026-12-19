@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOTSTRAP = ROOT / "scripts" / "bootstrap.ps1"
 POWERSHELL = (Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
               / "WindowsPowerShell" / "v1.0" / "powershell.exe")
-RAW = "https://raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/main/src/codex_auto_resume/data/codex_compat.json"
+RAW = "https://raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/main/src/codex_auto_resume/data/codex_compat.json"
 # The document these tests hand the validator is one newer than the bundled baseline, whatever
 # sequence the data on main has reached: a literal turns into a rollback the day the data passes it.
 NEWER = json.loads((ROOT / "src" / "codex_auto_resume" / "data" / "codex_compat.json")

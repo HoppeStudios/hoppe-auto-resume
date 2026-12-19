@@ -334,8 +334,8 @@ class WindowTests(unittest.TestCase):
         manifest = json.loads((ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
         tail = "|%s|%s" % (manifest["version"], manifest["interface"]["displayName"])
         self.assertEqual([line.strip() for line in read.stdout.splitlines() if line.strip()],
-                         ["Agent Auto Resume settings" + tail,
-                          "Agent Auto Resume settings" + tail])
+                         ["Hoppe Auto Resume settings" + tail,
+                          "Hoppe Auto Resume settings" + tail])
 
 
 if __name__ == "__main__":

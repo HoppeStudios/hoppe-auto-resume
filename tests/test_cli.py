@@ -648,7 +648,7 @@ class UninstallSafetyTests(unittest.TestCase):
         with patch.object(App, "watcher_running", return_value=False), \
              patch.object(startup, "_winreg", return_value=FakeWinreg()), \
              patch.object(startup, "aumid_registration",
-                          return_value={"DisplayName": "Agent Auto Resume", "IconUri": elsewhere}), \
+                          return_value={"DisplayName": "Hoppe Auto Resume", "IconUri": elsewhere}), \
              patch.object(startup, "unregister_aumid") as aumid, \
              patch.object(shortcut, "uninstall") as start_menu:
             code, out, _ = self.cli("uninstall")
@@ -663,7 +663,7 @@ class UninstallSafetyTests(unittest.TestCase):
         with patch.object(App, "watcher_running", return_value=False), \
              patch.object(startup, "_winreg", return_value=FakeWinreg()), \
              patch.object(startup, "aumid_registration",
-                          return_value={"DisplayName": "Agent Auto Resume", "IconUri": ours}), \
+                          return_value={"DisplayName": "Hoppe Auto Resume", "IconUri": ours}), \
              patch.object(startup, "unregister_aumid", return_value=True) as aumid, \
              patch.object(shortcut, "uninstall", return_value=True) as start_menu:
             code, _, _ = self.cli("uninstall")

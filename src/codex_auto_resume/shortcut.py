@@ -28,7 +28,7 @@ import subprocess
 
 from . import pwsh
 
-SHORTCUT_NAME = "Agent Auto Resume.lnk"
+SHORTCUT_NAME = "Hoppe Auto Resume.lnk"
 TIMEOUT_SECONDS = 60
 
 # Where the Desktop shortcut goes instead of the person's Desktop: what a smoke run or a test sets, as they point APPDATA
@@ -139,7 +139,7 @@ def exists() -> bool:
         return False
 
 
-def install(target, arguments="", icon=None, aumid=None, description="Agent Auto Resume") -> bool:
+def install(target, arguments="", icon=None, aumid=None, description="Hoppe Auto Resume") -> bool:
     """Create or replace our Start Menu shortcut. Returns True when written."""
     if pwsh.executable() is None:
         raise ShortcutError("PowerShell is unavailable; cannot create the Start Menu entry")
@@ -243,7 +243,7 @@ def _inside(link: Path, home) -> bool:
     raise ShortcutError("The shortcut on the Desktop could not be read")
 
 
-def install_desktop(home, target, arguments="", icon=None, aumid=None, description="Agent Auto Resume") -> bool:
+def install_desktop(home, target, arguments="", icon=None, aumid=None, description="Hoppe Auto Resume") -> bool:
     """Create or replace this installation's shortcut on the Desktop. Raises DesktopTaken where another shortcut has
     the name, and ShortcutError where it cannot be written; what it opens must be inside the installation, or it
     would not be ours to remove afterwards."""

@@ -590,7 +590,7 @@ def build_readme(index) -> str:
     versions = (index or {}).get("versions", {})
     lines = ["# Reported: what other people's machines say", "",
              "Written by [codex-compat-reporter](%s), the tool anyone can run on their own Windows"
-             " machine, or by the compatibility report in the Dashboard of Agent Auto Resume's advanced"
+             " machine, or by the compatibility report in the Dashboard of Hoppe Auto Resume's advanced"
              " edition, which writes the same file from the same records. Each file holds counts, states"
              " and times from that machine - no conversation text, no identifiers, no paths."
              % REPORTER_URL, "",

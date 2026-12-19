@@ -264,11 +264,11 @@ def sent(result, command) -> list:
 REPORT = "compat_report"
 SHA = "a" * 64
 FILE = '{\n  "format": "agent-auto-resume-compat-evidence/1"\n}\n'
-PROJECT = "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows"
+PROJECT = "https://github.com/HoppeStudios/hoppe-auto-resume"
 BRANCH = "compat-report/codex-cli-0.158.0"
 TARGET = "docs/evidence/community/ExampleUser/codex-cli-0.158.0.json"
 WRITES = [{"kind": "fork_new", "name": "ExampleUser/agent-auto-resume-windows"}, {"kind": "branch_new", "name": BRANCH},
-          {"kind": "file", "name": TARGET}, {"kind": "pr", "name": "ZhangShuo-Master/Agent-auto-resume-windows"}]
+          {"kind": "file", "name": TARGET}, {"kind": "pr", "name": "HoppeStudios/hoppe-auto-resume"}]
 # Each status a report job answers with, as report/flow.py writes it, of fixture data: ExampleUser, a fixed SHA-256.
 BUILT = {"done": True, "job": "j1", "status": "built", "sha256": SHA, "bytes": len(FILE), "text": FILE,
          "codex_version": "codex-cli 0.158.0", "records": 12, "verdict": "PASS",

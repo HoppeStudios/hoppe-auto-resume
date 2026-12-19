@@ -1,4 +1,4 @@
-// Agent Auto Resume - what each Dashboard page is built out of.
+// Hoppe Auto Resume - what each Dashboard page is built out of.
 //
 // The Overview and its four cards, with the row fitting that keeps them on a 1920 by 1080
 // screen at 150%; then Pending, History, Statistics and Diagnostics.

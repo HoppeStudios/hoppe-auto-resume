@@ -1,6 +1,6 @@
 # Privacy
 
-Agent Auto Resume runs on your machine. It has no server, no account and no telemetry, and
+Hoppe Auto Resume runs on your machine. It has no server, no account and no telemetry, and
 the watcher makes no outbound network request of its own.
 
 This page describes the standard edition. From v0.6.11 there is an advanced edition as well
@@ -39,7 +39,7 @@ footnote. There are five kinds, and they are genuinely different:
 - **GitHub, when you ask whether there is a newer version.** From v0.6.0 the Diagnostics
   page has a *Check for updates* button, and `scripts/bootstrap.ps1 -CheckOnly` does the
   same from a command line. Pressing it makes one HTTPS request to
-  `github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/latest`. It is a `HEAD`
+  `github.com/HoppeStudios/hoppe-auto-resume/releases/latest`. It is a `HEAD`
   request, so no page is transferred and none is read: the answer is the address the
   redirect ends at. Choosing to install then downloads that release's archive and its
   checksum, which is the same download the installer has always made.
@@ -47,7 +47,7 @@ footnote. There are five kinds, and they are genuinely different:
   From v0.6.11 the same press makes one more request once github.com has answered, because
   `releases/latest` never names a pre-release: one HTTPS `GET`, without signing in, to GitHub's
   list of this repository's ten newest releases,
-  `api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases?per_page=10`. No
+  `api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases?per_page=10`. No
   redirect is followed, so it goes to api.github.com and nowhere else. The list is read for the
   newest pre-release newer than both your version and the newest release; if there is one and no
   release to offer first, the window asks whether to install it, with *Not now* as the default, and
@@ -59,7 +59,7 @@ footnote. There are five kinds, and they are genuinely different:
 
   *Install another version...*, on the same page, reads that list as well, all of it, because it
   shows every version you may pick: up to twenty HTTPS `GET` requests, without signing in, to
-  `api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases?per_page=30&page={page}`,
+  `api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases?per_page=30&page={page}`,
   where only the page number changes, with no redirect followed. It reads them when you press the
   button and once more when you confirm a version, and at no other time; a page that cannot be read
   lists nothing and installs nothing. Confirming then downloads that one version's archive, and its
@@ -78,7 +78,7 @@ footnote. There are five kinds, and they are genuinely different:
   github.com could not be reached, or when too little of the check's time is left. Each refresh is
   one HTTPS `GET` to one constant address, with no query string: this repository's own data file on
   its main branch,
-  `raw.githubusercontent.com/ZhangShuo-Master/Agent-auto-resume-windows/main/src/codex_auto_resume/data/codex_compat.json`.
+  `raw.githubusercontent.com/HoppeStudios/hoppe-auto-resume/main/src/codex_auto_resume/data/codex_compat.json`.
   If a redirect ends anywhere but raw.githubusercontent.com, the download is refused; as for the
   release download, that check comes after the download, so a redirect would still send the
   request to the host it pointed at before the file is refused.
@@ -223,7 +223,7 @@ whatever it was unpacked from — so check the ZIP before you extract it. In Pow
 
 Compare the result, ignoring case, with the `.sha256` file published beside the archive,
 and with the digest pinned for that version in
-[`scripts/release.json`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json)
+[`scripts/release.json`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json)
 on the main branch. The pinned digest reaches you by a different channel — a commit in this
 repository, not a release asset. A version is pinned once its archive has been published,
 so for the newest release there may briefly be only the `.sha256` to compare with. With the
@@ -233,8 +233,8 @@ roots):
 
 ```powershell
 gh attestation verify .\AgentAutoResume-vX.Y.Z-win-x64.zip `
-    --repo ZhangShuo-Master/Agent-auto-resume-windows `
-    --signer-workflow ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml `
+    --repo HoppeStudios/hoppe-auto-resume `
+    --signer-workflow HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml `
     --source-ref refs/tags/vX.Y.Z
 ```
 

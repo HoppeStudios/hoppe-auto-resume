@@ -81,7 +81,7 @@ def section(text: str, version: str) -> str:
     return body
 
 
-REPO = "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows"
+REPO = "https://github.com/HoppeStudios/hoppe-auto-resume"
 
 # The first paragraph of every entry: `> **Short title.** One sentence on what the release set out to do.`
 # The title is what follows the version in the release's own title on GitHub.
@@ -153,7 +153,7 @@ def download_block(version: str) -> str:
     """Direct download for the installer of this release."""
     version = str(version).lstrip("v")
     setup = make_setup.setup_name("standard", version)
-    return ("[Download Agent Auto Resume for Windows](%s/releases/download/v%s/%s)\n"
+    return ("[Download Hoppe Auto Resume for Windows](%s/releases/download/v%s/%s)\n"
             "The ZIP archive and SHA-256 checksums are under Assets.\n" % (REPO, version, setup))
 
 

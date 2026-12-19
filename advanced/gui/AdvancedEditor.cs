@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the prompt queue's editor (v0.6.19, issue #50): the one place a message is scheduled or changed.
+// Hoppe Auto Resume - the prompt queue's editor (v0.6.19, issue #50): the one place a message is scheduled or changed.
 //
 // A child dialog in the Dashboard's design - the window's dialogs' frame (gui/DashboardActions.cs Dialog), one card of the
 // Settings page's rows on the canvas - for a new message or, filled, for one still waiting: the conversation (fixed for an

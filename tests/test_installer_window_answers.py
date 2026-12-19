@@ -56,7 +56,7 @@ namespace AgentAutoResume
                                                         int milliseconds, out IntPtr answer);
 
         private static readonly string[] Lines = {
-            "Agent Auto Resume", "edition: standard", "  [ok] Found Codex", "  Installing program files",
+            "Hoppe Auto Resume", "edition: standard", "  [ok] Found Codex", "  Installing program files",
             "  Copying the program files into place", "  [ok] Bundled Python 3.13 (no system Python needed)",
             "  Registering the Codex plugin", "  Setting up the watcher", "  Checking the installation" };
 
@@ -82,7 +82,7 @@ namespace AgentAutoResume
             var returned = new ManualResetEvent(false);
             InstallerWindow.Runner runner = delegate(InstallerFlow answered, Action<string> line, Action<double> unpacked)
             {
-                line("Agent Auto Resume setup: unpacking Test-v9.9.9-win-x64.zip into a folder");
+                line("Hoppe Auto Resume setup: unpacking Test-v9.9.9-win-x64.zip into a folder");
                 for (int i = 1; i <= 20000; i++) unpacked(i / 20000.0);
                 for (int i = 0; i < Lines.Length; i++)
                 {

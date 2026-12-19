@@ -168,7 +168,7 @@ if ($WindowSources.Count -lt 1) { throw 'gui/window.sources names no source' }
 
 $WindowSources += @(Read-SourceList 'advanced\gui\window.sources')
 Build -Name 'AgentAutoResumeSettings.exe' -Target 'winexe' -Kind 'window' -WithManifest `
-      -Description 'Agent Auto Resume settings' `
+      -Description 'Hoppe Auto Resume settings' `
       -Sources $WindowSources `
       -References @('System.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll')
 
@@ -176,11 +176,11 @@ Build -Name 'AgentAutoResumeSettings.exe' -Target 'winexe' -Kind 'window' -WithM
 # hands them straight to the MCP server, which is the whole reason it exists.
 #
 Build -Name 'agent-auto-resume-mcp.exe' -Target 'exe' -Kind 'launcher' `
-      -Description 'Agent Auto Resume MCP launcher' `
+      -Description 'Hoppe Auto Resume MCP launcher' `
       -Sources @((Join-Path $Root 'gui\McpLauncher.cs'), (Join-Path $Root 'gui\RuntimeChoice.cs'), (Join-Path $Root 'gui\ProductIdentity.cs')) `
       -References @('System.dll')
 
 Build -Name 'agent-auto-resume-hook.exe' -Target 'exe' -Kind 'hook' `
-      -Description 'Agent Auto Resume optional Stop hook launcher' `
+      -Description 'Hoppe Auto Resume optional Stop hook launcher' `
       -Sources @((Join-Path $Root 'gui\HookLauncher.cs'), (Join-Path $Root 'gui\RuntimeChoice.cs'), (Join-Path $Root 'gui\ProductIdentity.cs')) `
       -References @('System.dll')

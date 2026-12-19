@@ -1,4 +1,4 @@
-// Agent Auto Resume - the window's JSON reader, and the words it keeps.
+// Hoppe Auto Resume - the window's JSON reader, and the words it keeps.
 //
 // The window talks to the watcher in JSON and has no framework to read it with, so this is the
 // reader: values, objects, arrays and the escapes, and nothing else. `StringsCache` is beside

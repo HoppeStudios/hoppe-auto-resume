@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - the Python version card on the Advanced features page (v0.6.23, python_choice).
+// Hoppe Auto Resume - the Python version card on the Advanced features page (v0.6.23, python_choice).
 //
 // While the capability is on or watched, its column has a card: the Python the watcher runs on now, the one the program came
 // with, and - after a press of Check python.org, and only then - one line for each newest release python.org lists, with one

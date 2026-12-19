@@ -1,6 +1,6 @@
 // ADVANCED-EDITION-CODE: in the advanced edition's window, never the standard one's.
 //
-// Agent Auto Resume - a delivered message followed through (v0.6.20, issue #50; promised there on 2026-10-26).
+// Hoppe Auto Resume - a delivered message followed through (v0.6.20, issue #50; promised there on 2026-10-26).
 //
 // History says a scheduled message was delivered. Chosen there, a delivered message offers Follow through... under History
 // (and a double click on its row does the same): a dialog in the window's own material - the Timeline's frame, its rows on

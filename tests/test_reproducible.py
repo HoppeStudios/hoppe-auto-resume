@@ -218,7 +218,7 @@ class BuildScriptTests(unittest.TestCase):
         self.assertIn(r".codex-plugin\plugin.json", script)
         # All three executables are described; single package uses unified window description.
         self.assertEqual(script.count("-Description "), 3, "all three executables are described")
-        self.assertIn("-Description 'Agent Auto Resume settings'", script)
+        self.assertIn("-Description 'Hoppe Auto Resume settings'", script)
 
     def test_the_release_build_proves_it_twice(self):
         workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
@@ -313,9 +313,9 @@ class VersionResourceTests(unittest.TestCase):
         reads the advanced window's."""
         descriptions = {name: found["FileDescription"] for name, found in self.fields.items()}
         self.assertEqual(descriptions, {
-            "AgentAutoResumeSettings.exe": "Agent Auto Resume settings",
-            "agent-auto-resume-mcp.exe": "Agent Auto Resume MCP launcher",
-            "agent-auto-resume-hook.exe": "Agent Auto Resume optional Stop hook launcher",
+            "AgentAutoResumeSettings.exe": "Hoppe Auto Resume settings",
+            "agent-auto-resume-mcp.exe": "Hoppe Auto Resume MCP launcher",
+            "agent-auto-resume-hook.exe": "Hoppe Auto Resume optional Stop hook launcher",
         })
 
     def test_each_executable_is_stamped_for_this_tree(self):

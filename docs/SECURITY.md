@@ -192,7 +192,7 @@ them `thread/goal/set`, `thread/queue/add` with words this product wrote, and `t
   From v0.6.11 the same press asks one more question once github.com has answered, because
   `releases/latest` never names a pre-release: one unauthenticated `GET` to GitHub's list of this
   repository's ten newest releases
-  (`api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases?per_page=10`), with no
+  (`api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases?per_page=10`), with no
   redirect followed and nothing about the machine in it. It is the one body the update check
   parses, and it is read for one thing: the newest published pre-release - not a draft, tagged
   `vMAJOR.MINOR.PATCH-alpha` or `-beta` with a stage's number - that is newer than both the version
@@ -971,7 +971,7 @@ If you download the archive yourself, verify it before extracting it. In PowerSh
 
 Compare the result, ignoring case, with the `.sha256` file published beside the archive, and with
 the digest pinned for that version in
-[`scripts/release.json`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json)
+[`scripts/release.json`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json)
 on the `main` branch. The pin reaches you by a different channel - a commit on `main`, not a
 release asset - so it is the comparison that does not rest on the release page alone. It is still
 in the same repository; a change to it is a new commit on `main`, visible in its history unless
@@ -981,15 +981,17 @@ the GitHub CLI:
 
 ```powershell
 gh attestation verify .\AgentAutoResume-vX.Y.Z-win-x64.zip `
-    --repo ZhangShuo-Master/Agent-auto-resume-windows `
-    --signer-workflow ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml `
+    --repo HoppeStudios/hoppe-auto-resume `
+    --signer-workflow HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml `
     --source-ref refs/tags/vX.Y.Z
 ```
+
+This command applies to releases built and attested by that workflow. For v1.1.5, verify the release checksums and the archive digest pinned on `main`.
 
 `Install.cmd` checks nothing about the archive it came in; this step is the check. The plugin route
 does the SHA-256 comparison itself, except for a file passed with `-ArchivePath` for a version with
 no pin, as described under *Release integrity*.
-[`docs/VERIFY.md`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md)
+[`docs/VERIFY.md`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md)
 goes through each step, what the plugin route checks for you, and how to rebuild a release and
 compare. Archives up to and including v0.5.7 were not built reproducibly, so a rebuild of those tags
 is not expected to match them byte for byte.

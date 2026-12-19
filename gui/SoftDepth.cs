@@ -1,4 +1,4 @@
-// Agent Auto Resume - depth: the shadows, what stands on what, and what is sunk into it.
+// Hoppe Auto Resume - depth: the shadows, what stands on what, and what is sunk into it.
 //
 // The same two soft shadows the panel in Codex is drawn with, and the rule that nothing
 // depends on seeing one: every card and control keeps a hairline edge, and in High Contrast

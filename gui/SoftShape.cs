@@ -1,4 +1,4 @@
-// Agent Auto Resume - the corner every rounded thing is drawn with: Figma's corner smoothing (v0.6.24).
+// Hoppe Auto Resume - the corner every rounded thing is drawn with: Figma's corner smoothing (v0.6.24).
 //
 // The window's half of src/codex_auto_resume/brand/shape.py, number for number: the outline a path is made of,
 // and what the shadows ask of it. tests/test_squircle_parity.py holds the two languages to one outline.

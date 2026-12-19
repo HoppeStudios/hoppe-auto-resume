@@ -1,4 +1,4 @@
-// Agent Auto Resume - the drop-down, and the list it opens.
+// Hoppe Auto Resume - the drop-down, and the list it opens.
 //
 // Its own file because it is two halves of one control and the largest of them: the field,
 // and the list that opens under it as a window of its own.

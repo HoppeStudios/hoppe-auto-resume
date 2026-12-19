@@ -1,4 +1,4 @@
-// Agent Auto Resume - what a button on the Dashboard does, and what the taskbar is told.
+// Hoppe Auto Resume - what a button on the Dashboard does, and what the taskbar is told.
 //
 // Retry now, cancel, give attempts back, follow the thread, pause; the failure the window
 // acknowledges; the statistics it loads and the timeline a row opens.
@@ -81,7 +81,7 @@ namespace AgentAutoResume
             if (DialogAnswers != null) return DialogAnswers(text, affirm);
             using (var dialog = new SoftDialog())
             {
-                dialog.Text = "Agent Auto Resume";
+                dialog.Text = "Hoppe Auto Resume";
                 dialog.Font = Font;
                 dialog.BackColor = Canvas;
                 dialog.ForeColor = Ink;
@@ -125,7 +125,7 @@ namespace AgentAutoResume
                     // highlighted text nobody asked to highlight - and leaves the well wearing the focus
                     // ring while the button that closes it has none.
                     dialog.Shown += delegate { well.Box.Select(0, 0); };
-                    well.Box.AccessibleName = "Agent Auto Resume";
+                    well.Box.AccessibleName = "Hoppe Auto Resume";
                     body = well;
                 }
                 else

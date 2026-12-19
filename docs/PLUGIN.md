@@ -121,7 +121,7 @@ the installation directory. The last two are described below the table.
 | `reset_recovery_budget` | Returns an exhausted record to waiting, as above. | yes |
 | `release_hold` | From v0.6.11. Lets one exact record that waits for a person - its conversation asks first, or only notifies - continue, named by both its interruption id and its conversation id. Nothing is sent by it; every check still runs, and a postponement or quiet hours still apply. | yes |
 | `clear_recovery_history` | Hides finished recoveries from the history. Deletes nothing and cancels nothing; a recovery that may still change stays visible, and hidden rows still count for every safety check. | yes |
-| `start_watcher` | Starts the watcher the installer starts, if it is not running. Started this way it runs inside Codex. Where Codex ends what its plugins start, as Codex 26.915 was measured to, the reply from v0.6.10 says it stops when Codex closes, if not sooner (`ends_with_codex`, read from the job each time), and names a start that outlives Codex: once Codex has closed, Agent Auto Resume in the Start menu, or Run at Windows sign-in in the Dashboard. A Dashboard opened from that watcher's own icon runs inside Codex too. | yes |
+| `start_watcher` | Starts the watcher the installer starts, if it is not running. Started this way it runs inside Codex. Where Codex ends what its plugins start, as Codex 26.915 was measured to, the reply from v0.6.10 says it stops when Codex closes, if not sooner (`ends_with_codex`, read from the job each time), and names a start that outlives Codex: once Codex has closed, Hoppe Auto Resume in the Start menu, or Run at Windows sign-in in the Dashboard. A Dashboard opened from that watcher's own icon runs inside Codex too. | yes |
 
 "Marked destructive" is MCP's `destructiveHint` annotation, which the server declares for
 each tool. It requests approval; Codex and your approval settings decide whether to ask.
@@ -364,7 +364,7 @@ belongs before you extract the ZIP, not after. In PowerShell, in the folder you 
 Compare the result with the `.sha256` file published beside the archive, with the SHA-256
 GitHub shows beside the asset on the release page, and with the digest pinned for that version
 in
-[`scripts/release.json` on the main branch](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json).
+[`scripts/release.json` on the main branch](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json).
 The pin is the one that matters: it is a commit in the repository rather than a file next to
 the download, so it comes through a separate channel. Read it from `main`; the copy inside a tag
 or inside the archive has no digest for its own version. `Get-FileHash` prints upper-case hex
@@ -376,8 +376,8 @@ archive was built:
 
 ```powershell
 gh attestation verify .\AgentAutoResume-vX.Y.Z-win-x64.zip `
-    --repo ZhangShuo-Master/Agent-auto-resume-windows `
-    --signer-workflow ZhangShuo-Master/Agent-auto-resume-windows/.github/workflows/release.yml `
+    --repo HoppeStudios/hoppe-auto-resume `
+    --signer-workflow HoppeStudios/hoppe-auto-resume/.github/workflows/release.yml `
     --source-ref refs/tags/vX.Y.Z
 ```
 

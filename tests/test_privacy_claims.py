@@ -274,8 +274,8 @@ class CodePropertyTests(unittest.TestCase):
         # the versions a person may pick (v0.6.12). Any other use of that host is still a host nobody
         # expected.
         allowed = re.compile(r"^https://(?:github\.com|[a-z-]+\.githubusercontent\.com|"
-                             r"api\.github\.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases\?per_page=10$|"
-                             r"api\.github\.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases"
+                             r"api\.github\.com/repos/HoppeStudios/hoppe-auto-resume/releases\?per_page=10$|"
+                             r"api\.github\.com/repos/HoppeStudios/hoppe-auto-resume/releases"
                              r"\?per_page=30&page=\{page\}$|"
                              r"chatgpt\.com/backend-api/|"
                              r"www\.python\.org|agent-plugins\.org|schemas\.microsoft\.com|"
@@ -300,9 +300,9 @@ class CodePropertyTests(unittest.TestCase):
                 if url.startswith("https://api.github.com"):
                     api.add(url)
         self.assertEqual(offenders, [], "a shipped file names a host we do not expect")
-        self.assertEqual(api, {"https://api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases"
+        self.assertEqual(api, {"https://api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases"
                                "?per_page=10",
-                               "https://api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases"
+                               "https://api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases"
                                "?per_page=30&page={page}"},
                          "api.github.com is named for exactly the two addresses of the list of releases")
 

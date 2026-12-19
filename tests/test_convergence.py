@@ -267,7 +267,7 @@ class ReleaseManifestTests(unittest.TestCase):
     def test_the_download_location_is_pinned_and_https(self):
         download = self.release["download"]
         self.assertTrue(download.startswith(
-            "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/download/"),
+            "https://github.com/HoppeStudios/hoppe-auto-resume/releases/download/"),
             download)
         # The version is substituted, never supplied: the plugin can only ask for the
         # release that matches itself.
@@ -280,20 +280,20 @@ class ReleaseManifestTests(unittest.TestCase):
         downloads - the security review found `archive` accepted a path-traversal value
         with the whole suite green."""
         self.assertEqual(self.release["download"],
-                         "https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/download/v{version}/")
+                         "https://github.com/HoppeStudios/hoppe-auto-resume/releases/download/v{version}/")
         self.assertEqual(self.release["archive"], "AgentAutoResume-v{version}-win-x64.zip")
 
     def test_the_releases_list_is_exactly_this(self):
         """The one list the update check reads for a pre-release (v0.6.11): this repository's, on
         GitHub's API host, the ten newest, and nothing about the machine in it."""
         self.assertEqual(self.release["releases"],
-                         "https://api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases?per_page=10")
+                         "https://api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases?per_page=10")
 
     def test_the_pickers_pages_are_exactly_these(self):
         """The same list, page by page, which Install another version... reads (v0.6.12): the same host
         and path, thirty to a page, and nothing about the machine in it - the page number is all."""
         self.assertEqual(self.release["release_pages"],
-                         "https://api.github.com/repos/ZhangShuo-Master/Agent-auto-resume-windows/releases"
+                         "https://api.github.com/repos/HoppeStudios/hoppe-auto-resume/releases"
                          "?per_page=30&page={page}")
 
     def test_a_tagged_current_version_is_pinned(self):
@@ -411,10 +411,9 @@ class ReleaseManifestTests(unittest.TestCase):
                    re.finditer(r"^##\s+v(\d+\.\d+\.\d+)(?![\w.-])", CHANGELOG_TEXT, re.M)]
         self.assertTrue(shipped, "no released versions found in the changelog")
         digests = self.release["sha256"]
-        # The bootstrap only pins from 0.5.2 onwards; earlier releases predate the plugin
-        # route entirely and are not fetchable by it.
+        # HoppeStudios publishes its own archives starting with v1.1.5.
         pinnable = [version for version in shipped
-                    if tuple(int(part) for part in version.split(".")) >= (1, 0, 0) and version != current]
+                    if tuple(int(part) for part in version.split(".")) >= (1, 1, 5) and version != current]
         unpinned = [version for version in pinnable if not digests.get(version)]
         self.assertEqual(unpinned, [],
                          "these versions were released but never had their digest pinned")

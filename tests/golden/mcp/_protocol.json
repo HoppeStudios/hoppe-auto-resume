@@ -29,7 +29,7 @@
               "name": "agent-auto-resume",
               "version": "<version>"
             },
-            "instructions": "Manage Agent Auto Resume, which recovers the exact Codex task an interruption stopped. Use open_settings when the user wants to see or change how it behaves. Identify a pending recovery only by the exact interruption id from list_pending; never by title, project or recency. There is no way to retry an unclassified failure or to force a send, and asking for one is not an oversight to work around."
+            "instructions": "Manage Hoppe Auto Resume, which recovers the exact Codex task an interruption stopped. Use open_settings when the user wants to see or change how it behaves. Identify a pending recovery only by the exact interruption id from list_pending; never by title, project or recency. There is no way to retry an unclassified failure or to force a send, and asking for one is not an oversight to work around."
           }
         }
       ]
@@ -63,7 +63,7 @@
               "name": "agent-auto-resume",
               "version": "<version>"
             },
-            "instructions": "Manage Agent Auto Resume, which recovers the exact Codex task an interruption stopped. Use open_settings when the user wants to see or change how it behaves. Identify a pending recovery only by the exact interruption id from list_pending; never by title, project or recency. There is no way to retry an unclassified failure or to force a send, and asking for one is not an oversight to work around."
+            "instructions": "Manage Hoppe Auto Resume, which recovers the exact Codex task an interruption stopped. Use open_settings when the user wants to see or change how it behaves. Identify a pending recovery only by the exact interruption id from list_pending; never by title, project or recency. There is no way to retry an unclassified failure or to force a send, and asking for one is not an oversight to work around."
           }
         }
       ]
@@ -98,7 +98,7 @@
             "resources": [
               {
                 "uri": "ui://agent-auto-resume/settings",
-                "name": "Agent Auto Resume settings",
+                "name": "Hoppe Auto Resume settings",
                 "description": "The settings panel shown by open_settings.",
                 "mimeType": "text/html+skybridge"
               }

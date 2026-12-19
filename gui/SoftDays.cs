@@ -1,4 +1,4 @@
-// Agent Auto Resume - the days with a look of their own, as this window draws them: brand's one list of shapes (Brand.DayScene).
+// Hoppe Auto Resume - the days with a look of their own, as this window draws them: brand's one list of shapes (Brand.DayScene).
 
 using System;
 using System.Collections.Generic;

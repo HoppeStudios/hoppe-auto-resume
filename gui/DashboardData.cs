@@ -1,4 +1,4 @@
-// Agent Auto Resume - the clock, the snapshot, and everything read out of a reply.
+// Hoppe Auto Resume - the clock, the snapshot, and everything read out of a reply.
 //
 // One refresh at a time and one snapshot applied at a time, with the small readers that turn
 // a reply's numbers into the words a row shows.

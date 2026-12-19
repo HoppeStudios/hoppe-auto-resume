@@ -1,4 +1,4 @@
-// Agent Auto Resume - the layout audit: the window checking its own layout, on demand.
+// Hoppe Auto Resume - the layout audit: the window checking its own layout, on demand.
 //
 // Run by tests/test_gui_layout.py in every language at every scaling, and never by the window
 // a person opens. It reports what overlaps, what is clipped and what is off its card, in the

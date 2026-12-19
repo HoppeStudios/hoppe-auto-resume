@@ -1,6 +1,6 @@
 # Windows Package Manager
 
-The package identifier is `ZhangShuo-Master.AgentAutoResume`. Every installation contains the optional capabilities. On a fresh installation they are off.
+The fork generates manifests for `HoppeStudios.AgentAutoResume`. The upstream package uses `ZhangShuo-Master.AgentAutoResume`. Manifest generation does not register the fork with Windows Package Manager. Every installation contains the optional capabilities. On a fresh installation they are off.
 
 After a final release, pin its published ZIP digest in `scripts/release.json`. Download the setup program’s SHA-256 sidecar into a local folder, then run the manifest generator with the release version.
 

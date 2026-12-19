@@ -35,7 +35,7 @@ namespace AgentAutoResumeSetup
         // A stop said before there is a window: Windows' own message box, in English, as Setup.cs says it.
         internal static void Tell(string text)
         {
-            MessageBox.Show(text, "Agent Auto Resume", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(text, "Hoppe Auto Resume", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         internal static int Run(byte[] archive, string[] arguments, Installing install)

@@ -222,7 +222,7 @@ it and carry on to the next one, which looks at the watcher directly.
 watcher process itself rather than to a claim about it, and that its tooltip reports the
 four things it promises.
 
-**Do.** Open **Start Menu → Agent Auto Resume**; the Overview says whether a watcher is
+**Do.** Open **Start Menu → Hoppe Auto Resume**; the Overview says whether a watcher is
 running. Find the icon in the notification area, hover for the tooltip, and right-click it for its menu. From v0.6.3 a single left click opens a small window instead, which is checked under
 [What v0.6.3 adds](#what-v063-adds-and-where-to-write-it-down).
 Then stop the watcher from that menu and watch the icon disappear; start it again from

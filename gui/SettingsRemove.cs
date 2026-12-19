@@ -1,4 +1,4 @@
-// Agent Auto Resume - removing the installation from Windows' list of installed programs, in the installer window.
+// Hoppe Auto Resume - removing the installation from Windows' list of installed programs, in the installer window.
 //
 // The entry in Add or remove programs (src/codex_auto_resume/addremove.py) runs this program with
 // `--uninstall <home>\uninstall\install.ps1`: the installer's kept copy of itself, the one Uninstall.cmd runs. The
@@ -50,7 +50,7 @@ namespace AgentAutoResume
             return Removing(self, argv[1], parent);
         }
 
-        internal const string NotItsOwn = "Agent Auto Resume cannot be removed from here: this is not its installation's own uninstaller.";
+        internal const string NotItsOwn = "Hoppe Auto Resume cannot be removed from here: this is not its installation's own uninstaller.";
 
         /// Says the uninstall cannot run from here in the uninstall's own window, as every question the window asks is
         /// drawn by the window (tests/test_gui_v066_dialog.py): finished before it began, with the reason in its log,

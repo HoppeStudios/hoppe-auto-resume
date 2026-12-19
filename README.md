@@ -1,20 +1,24 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" alt="Agent Auto Resume" width="96">
+    <img src="assets/logo.png" alt="Hoppe Auto Resume" width="96">
   </picture>
 </p>
 
-<h1 align="center">Agent Auto Resume</h1>
+<h1 align="center">Hoppe Auto Resume</h1>
 
 <p align="center"><b>Automatically resume interrupted OpenAI Codex and Google Antigravity tasks on Windows after a usage limit resets.</b></p>
 
 <p align="center">
-<a href="https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/actions/workflows/test.yml"><img src="https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/actions/workflows/test.yml/badge.svg" alt="tests"></a>
-<a href="https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/latest"><img src="https://img.shields.io/github/v/release/ZhangShuo-Master/Agent-auto-resume-windows?label=release" alt="latest release"></a>
+<a href="https://github.com/HoppeStudios/hoppe-auto-resume/actions/workflows/test.yml"><img src="https://github.com/HoppeStudios/hoppe-auto-resume/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+<a href="https://github.com/HoppeStudios/hoppe-auto-resume/releases/latest"><img src="https://img.shields.io/github/v/release/HoppeStudios/hoppe-auto-resume?label=release" alt="latest release"></a>
 <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4" alt="platform: Windows 10/11"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license: MIT"></a>
-<a href="https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/GUIDE.md#languages"><img src="https://img.shields.io/badge/languages-22-0891b2" alt="languages: 22"></a>
+<a href="https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/GUIDE.md#languages"><img src="https://img.shields.io/badge/languages-22-0891b2" alt="languages: 22"></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/HoppeStudios/hoppe-auto-resume/releases/latest"><b>Download for Windows</b></a> | <a href="#install">Quick Start</a> | <a href="https://ko-fi.com/hoppestudios"><b>Donate to HoppeStudios</b></a>
 </p>
 
 <p align="center"><sub>22 interface languages: English · 한국어 · 日本語 · 简体中文 · 繁體中文 · Español · Deutsch · Français · Português (Brasil) · Русский · Italiano · Türkçe · Polski · Українська · Tiếng Việt · Bahasa Indonesia · العربية · עברית · فارسی · Čeština · Magyar · ไทย</sub></p>
@@ -22,30 +26,30 @@
 <details>
 <summary><b>中文简介 (Chinese Overview)</b></summary>
 
-**Agent Auto Resume 1.1.4** 是一款独立运行的 Windows 桌面应用，用于同时监控并在配额重置或临时故障恢复后自动续跑 **OpenAI Codex**（桌面端 / CLI）与 **Google Antigravity**（桌面 IDE `%USERPROFILE%\.gemini\antigravity` 与 `agy` CLI / ACP `%USERPROFILE%\.gemini\antigravity-cli`）任务。
+**Hoppe Auto Resume 1.1.5** 是一款独立运行的 Windows 桌面应用，用于同时监控并在配额重置或临时故障恢复后自动续跑 **OpenAI Codex**（桌面端 / CLI）与 **Google Antigravity**（桌面 IDE `%USERPROFILE%\.gemini\antigravity` 与 `agy` CLI / ACP `%USERPROFILE%\.gemini\antigravity-cli`）任务。
 
 - **双引擎监控与安全续跑**：
   - **Codex**：只读读取本地状态，按 Codex 自身报告的重置时间等待，确认会话已加载且安全后，按精确会话 UUID 通过官方 `codex queue` 续跑（绝不猜 `--last`，绝不模拟键盘点击）。
   - **Google Antigravity**：自动发现桌面端与 CLI / ACP 数据目录（另支持最多 3 个自定义目录）；只读读取 WAL 安全模式的 `conversation_summaries.db`、`conversations/<uuid>.db`（受限 protobuf 解析，绝不读取用户提示词文本）与 `transcript.jsonl`；桌面端严格校验并配对本地 `127.0.0.1` 回环 `language_server`（`daemon/hub_*.json`、`presence/<uuid>.lock`、进程创建时间、官方可执行文件路径与进程文件名及 Win32 TCP 监听 PID 归属）后发送或撤销续跑；CLI / ACP 会话（无本地 `daemon/hub_*.json` 配对时）在确认无占用锁、无运行中 turn 且无排队输入后，通过无窗口 `agy.exe --resume=<uuid> --print=...` 非交互安全续跑。
-- **双引擎仪表盘、主动用量监控与 1.1.4 单一发行包**：
+- **双引擎仪表盘、主动用量监控与 1.1.5 单一发行包**：
   - **概览（Overview）**独立展示 `Codex engine` 与 `Antigravity engine` 状态，并在“当前”卡片直接提供 **暂停/继续恢复** 与 **停止监视程序**（未运行时切换为 **启动监视程序**）；当两个受监控代理均关闭时，头部、任务栏、托盘与 MCP 面板统一显示明确的暂停/未启用代理提示。**诊断（Diagnostics）**提供 Codex 兼容性与 8 项 Antigravity 兼容性检测卡片（`antigravity-status`）；**设置（Settings → 自动恢复 → 受监控代理）**顶部提供优先级高于单代理开关的 **监视程序** 总开关（关闭总开关会禁用下方 Codex / Antigravity 开关并在保存时停止后台监视程序），并支持 **Codex / Antigravity 主目录**与 **引擎可执行文件**（`codex.exe` / `agy.exe`）配置。
   - **主动用量计（Usage meter，可选高级功能）**支持定时主动轮询 Google Antigravity 5 小时与每周剩余配额（即使 Codex 关闭或被禁用时也可独立工作），并在托盘提示、弹窗与接近限额警告通知中清晰区分 Antigravity Gemini / 3P 配额，互不干扰 Codex 自身的停止/收尾动作。
-  - 50 项可选高级功能已全部整合进 **1.1.4 单一安装包**（全新安装默认关闭，可在 **Advanced features** 页按需逐项开启）。
+  - 50 项可选高级功能已全部整合进 **1.1.5 单一安装包**（全新安装默认关闭，可在 **Advanced features** 页按需逐项开启）。
 - **独立应用身份与安全共存**：独立安装至 `%USERPROFILE%\.agent-auto-resume`（主程序 `AgentAutoResumeSettings.exe`），拥有自定义图标与状态指示灯、独立 Windows 通知/启动项/卸载注册信息，并通过共享 `%LOCALAPPDATA%\codex-auto-resume\homes` 目录锁与原版 Codex Auto Resume 安全共存而不重复发送。详情见 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
 - **隐私承诺**：本地守护进程无遥测、无分析上报、无自动联网更新；Codex 用量与续跑流量经 Codex 发往 OpenAI，Antigravity IPC 严格限于本机 `127.0.0.1` 回环通信。
 
 </details>
 
 <p align="center">
-<img src="docs/images/readme-motion.png" alt="The Agent Auto Resume Dashboard at work, drawn by the product's own code from synthetic sample data: the Overview with two recoveries waiting; the pointer opens Pending, right-clicks a waiting task to open its menu and closes it, presses Retry now while the header's light shows work in progress, scrolls Why it is waiting to its last check, opens the task's Timeline and closes it, then opens History, Statistics and Diagnostics, opens Settings and scrolls; it changes the interface language to Korean, saves, and the window opens again in Korean, where the pointer pauses recovery and resumes it" width="750"><br>
-<sub>Exact conversation by UUID · OpenAI Codex & Google Antigravity · fails closed · no telemetry</sub>
+<img src="docs/images/readme-motion.png" alt="The Hoppe Auto Resume Dashboard at work, drawn by the product's own code from synthetic sample data: the Overview with two recoveries waiting; the pointer opens Pending, right-clicks a waiting task to open its menu and closes it, presses Retry now while the header's light shows work in progress, scrolls Why it is waiting to its last check, opens the task's Timeline and closes it, then opens History, Statistics and Diagnostics, opens Settings and scrolls; it changes the interface language to Korean, saves, and the window opens again in Korean, where the pointer pauses recovery and resumes it" width="750"><br>
+<sub>Screenshot from the upstream app, using synthetic data. Exact conversation by UUID · OpenAI Codex & Google Antigravity · fails closed · no telemetry</sub>
 </p>
 
 An agent task stops mid-run because of a usage limit reset window or a temporary error at 3:14 AM.
 You are away from the keyboard when the quota resets at 6:34 AM, and by morning the task is still
 sitting right where it paused.
 
-**Agent Auto Resume** is an independent Windows 10/11 desktop application (with a unified
+**Hoppe Auto Resume** is an independent Windows 10/11 desktop application (with a unified
 Dashboard, system-tray watcher, notification cards, CLI, and optional Codex MCP plugin) that
 monitors **both OpenAI Codex and Google Antigravity** and resumes the **exact same conversation**
 once recovery is genuinely safe.
@@ -72,7 +76,7 @@ once recovery is genuinely safe.
   failures untouched, waits when unsure, and never resends a message that may already have been
   delivered.
 
-## What's in Agent Auto Resume 1.1.4
+## Features
 
 - **Dual-Agent Dashboard (`AgentAutoResumeSettings.exe`, 22 languages)**:
   - **Overview**: separate live status cards for **Codex engine** and **Antigravity engine**, a direct **Stop watcher** control beside **Pause / Resume recovery** (swapping to **Start watcher** while stopped), consistent paused/no-agents status when both agents are off, waiting recovery count, next check countdown, 7-day statistics, and recent recoveries.
@@ -84,7 +88,7 @@ once recovery is genuinely safe.
     WAL readability, `agy usage --json`, loopback server pairing, presence locks, quota RPC, and
     loopback send/cancel paths.
   - **Settings**: top-level **Watcher** master switch under **Monitored agents** (prioritized above `Codex` and `Antigravity` toggles; disabling the watcher grays out the agent switches and stops the background watcher on Save, while enabling lets them monitor; Dashboard-only and excluded from MCP writes), **Codex homes** & **Antigravity homes** (auto-discovery plus up to 3 custom folders each), and **Engine executables** (`codex.exe` and `agy.exe` custom path or auto-detect, masked in diagnostics).
-- **Single-Package 1.1.4 Distribution**: every release builds once with both engines and 50
+- **Single Windows Package**: every release builds once with both engines and 50
   optional capabilities bundled in the same installer (proactive usage meter for both Codex and
   Antigravity 5-hour / weekly quotas, offline turn execution, mobile/Telegram/webhook/email
   notifications, loopback web view, scheduled sends, wake timer, sleep/shutdown after work
@@ -99,7 +103,7 @@ once recovery is genuinely safe.
   alongside an existing Codex Auto Resume installation. See
   [project maintenance and coexistence checks](PROJECT_STATUS.md).
 
-This page is the short version. **[The full guide](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/GUIDE.md)** has everything else: every
+This page is the short version. **[The full guide](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/GUIDE.md)** has everything else: every
 setting, the notification, the command line, the safety model and privacy in full.
 
 |  |  |
@@ -113,10 +117,10 @@ setting, the notification, the command line, the safety model and privacy in ful
 | **Privacy** | no telemetry, no analytics, no automatic update check. Setting it up from Codex downloads the release from GitHub, and *Check for updates* asks GitHub which release is newest, and reads its list of releases on api.github.com for a newer pre-release, only when you press it - and it then also refreshes the Codex compatibility data from raw.githubusercontent.com, sending nothing about your machine; *Install another version...* reads that whole list there when you open it and again when you confirm a version, and downloads only the version you confirmed. The standard watcher has no outbound internet network code (optional Advanced features that contact external notification or webhook hosts are off by default); Antigravity monitoring communicates strictly with the local `language_server` on loopback `127.0.0.1`, while Codex usage checks and resumed turns go to OpenAI through Codex, as Codex's traffic always does |
 
 > [!IMPORTANT]
-> **Honest readiness requirements, up front.** Agent Auto Resume does not use GUI automation or
+> **Honest readiness requirements, up front.** Hoppe Auto Resume does not use GUI automation or
 > force windows open. For **Codex**, the Windows ChatGPT/Codex desktop app has to currently have
 > that conversation open/loaded (or you can turn on the optional capability to
-> [run it here while Codex is closed](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/EDITIONS.md#run-a-conversation-here-while-codex-is-closed)).
+> [run it here while Codex is closed](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/EDITIONS.md#run-a-conversation-here-while-codex-is-closed)).
 > For **Google Antigravity**, Desktop IDE recovery requires a paired live local `language_server`
 > on `127.0.0.1` (`Antigravity` IDE daemon) with an idle trajectory and no foreign lock holding the
 > conversation; CLI / ACP conversations (`%USERPROFILE%\.gemini\antigravity-cli`) require the
@@ -127,36 +131,36 @@ setting, the notification, the command line, the safety model and privacy in ful
 
 **Windows 10/11 (x64). No Python needed. No administrator rights.**
 
-Agent Auto Resume 1.1.4 includes Codex and Antigravity recovery in a single package. Optional
+Hoppe Auto Resume includes Codex and Antigravity recovery in a single package. Optional
 capabilities are included in the same installation and start off. Review and enable them
 individually on the Dashboard’s **Advanced features** page ([Optional features](docs/EDITIONS.md)).
 
 ### With the setup program (recommended)
 
 Download `AgentAutoResume-Setup-vX.Y.Z.exe` - the link is at the top of every
-[release page](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/latest) - and double-click it.
+[release page](https://github.com/HoppeStudios/hoppe-auto-resume/releases/latest) - and double-click it.
 A setup window installs it for your Windows account only, with nothing to unzip. Run over an older version it
 shows what is new before it updates, then restarts the watcher and reopens any Dashboard you had open; run over
 the same version it offers **Repair** or **Remove**. It is not code-signed: if Windows says
 *Windows protected your PC*, choose **More info**, then **Run anyway**.
-[docs/VERIFY.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md#before-you-run-a-downloaded-setup-program)
+[docs/VERIFY.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md#before-you-run-a-downloaded-setup-program)
 shows how to check it first.
 
-<p align="center"><img src="docs/images/install-motion.png" alt="The setup window installing Agent Auto Resume, drawn by the window's own code: the Welcome page, Next, the choices before it installs, Install, the steps of the installation one after another as the bar fills, and the finished page with the watcher running and Open the Dashboard ticked" width="450"></p>
+<p align="center"><img src="docs/images/install-motion.png" alt="The upstream setup window installing Agent Auto Resume, drawn by the window's own code: the Welcome page, Next, the choices before it installs, Install, the steps of the installation one after another as the bar fills, and the finished page with the watcher running and Open the Dashboard ticked" width="450"></p>
 
 <details>
 <summary><b>From Codex</b></summary>
 
-Add the plugin, then ask Codex to **set up auto resume**.
+Add the plugin, then ask Codex to **set up auto resume**. The fork uses the upstream installation and plugin identifiers, so it is an upgrade of that installation.
 
 ```
-codex plugin marketplace add ZhangShuo-Master/Agent-auto-resume-windows
+codex plugin marketplace add HoppeStudios/hoppe-auto-resume
 codex plugin add agent-auto-resume@agent-auto-resume-windows
 ```
 
 The plugin's setup script downloads the matching release from this repository over HTTPS, checks
 its SHA-256 against the digest recorded for that version in
-[`scripts/release.json`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json),
+[`scripts/release.json`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json),
 and installs it for your Windows account only.
 
 </details>
@@ -165,7 +169,7 @@ and installs it for your Windows account only.
 <summary><b>From the release archive</b></summary>
 
 1. Download `AgentAutoResume-vX.Y.Z-win-x64.zip` from the
-   [latest release](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/releases/latest).
+   [latest release](https://github.com/HoppeStudios/hoppe-auto-resume/releases/latest).
 2. Check it before you extract it, in PowerShell, in the folder you downloaded it to:
 
    ```powershell
@@ -173,8 +177,8 @@ and installs it for your Windows account only.
    ```
 
    The value must match the `.sha256` file published beside the archive and the digest for that
-   version in [`scripts/release.json`](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/scripts/release.json).
-   [docs/VERIFY.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md) has the full check.
+   version in [`scripts/release.json`](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/scripts/release.json).
+   [docs/VERIFY.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md) has the full check.
 3. Extract it and run `Install.cmd`.
 
 </details>
@@ -188,15 +192,15 @@ keeps both your settings and anything already waiting to resume.
 ### Build from source (Windows)
 
 To compile the C# Dashboard & MCP executables (using Windows' built-in .NET Framework 4 `csc.exe`)
-and build the `1.1.4` release archive + setup installer from a source checkout (with `Python 3.13`
+and build the release archive + setup installer from a source checkout (with `Python 3.13`
 or newer):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build\make_gui.ps1
-python build/make_release.py --output build/dist/1.1.4
+python build/make_release.py --output build/dist
 ```
 
-See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [docs/VERIFY.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md)
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [docs/VERIFY.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md)
 for the verification gates (`make_setup.py --check`, `edition_audit.py`, `legacy_bootstraps.py`, and
 `smoke_archive.py`).
 
@@ -209,7 +213,7 @@ for the verification gates (`make_setup.py --check`, `edition_audit.py`, `legacy
   **Don't resume** cancels only that one, and **Open Dashboard** shows what is waiting.
 - The notification-area icon shows what the watcher is doing; click it to see what is waiting or
   to pause recovery.
-- Open **Start Menu → Agent Auto Resume** to view **Overview** (Codex & Antigravity engines side by
+- Open **Start Menu → Hoppe Auto Resume** to view **Overview** (Codex & Antigravity engines side by
   side), inspect **Diagnostics** (including the 8-check **Antigravity compatibility** card), or
   customize **Monitored agents**, **Codex / Antigravity homes**, **Engine executables** (`codex.exe`
   / `agy.exe`), and **Advanced features** in **Settings**. You can also ask Codex: "show auto
@@ -231,13 +235,13 @@ Codex and on the notification-area icon - and the pictures below breathe with it
 <summary><b>The Dashboard and the icon, still</b></summary>
 
 <p align="center">
-<img src="docs/images/notification-card.png" alt="The notification card in the light theme: Agent Auto Resume with a cyan status light and a Usage limit chip, the task example-project, the line Codex usage limit reached. This task will resume at 08:42., the conversation's exact identifier, and the buttons Don't resume and Open Dashboard" width="388">
+<img src="docs/images/notification-card.png" alt="The notification card in the light theme: Hoppe Auto Resume with a cyan status light and a Usage limit chip, the task example-project, the line Codex usage limit reached. This task will resume at 08:42., the conversation's exact identifier, and the buttons Don't resume and Open Dashboard" width="388">
 </p>
 
 The Dashboard from the Start Menu, drawn from synthetic sample data (the conversations in these
 pictures are examples, not anybody's work):
 
-<img src="docs/images/dashboard-overview.png" alt="The Agent Auto Resume Dashboard overview: automatic recovery on, the watcher running and the Codex engine compatible, two recoveries waiting with the next check in a minute and a half, the last seven days' interruptions, continuations sent, recoveries and success rate, and the four most recently finished recoveries" width="680">
+<img src="docs/images/dashboard-overview.png" alt="The Hoppe Auto Resume Dashboard overview: automatic recovery on, the watcher running and the Codex engine compatible, two recoveries waiting with the next check in a minute and a half, the last seven days' interruptions, continuations sent, recoveries and success rate, and the four most recently finished recoveries" width="680">
 
 <img src="docs/images/dashboard-pending.png" alt="The Pending page of the Dashboard: two conversations waiting, one for the usage reset and one with a retry scheduled, each with a state chip and an Auto-resume switch, the Why it is waiting checklist for the selected task, and Retry now, Cancel, Timeline, Turn off for this conversation and Cancel all buttons" width="680">
 
@@ -245,7 +249,7 @@ pictures are examples, not anybody's work):
 
 The panel inside Codex (folded here, it is used less than the Dashboard), rendered from the exact resource the plugin serves, not a photograph of the Codex window:
 
-<img src="docs/images/settings-panel.png" alt="The Agent Auto Resume panel: a status card saying two recoveries are waiting, the two waiting conversations each with an Auto-resume switch, the interface language, the recovered failure categories, Limits and Notifications folded away, the continuation language and message style, and a Preview of the Standard message for a usage limit" width="388">
+<img src="docs/images/settings-panel.png" alt="The Hoppe Auto Resume panel: a status card saying two recoveries are waiting, the two waiting conversations each with an Auto-resume switch, the interface language, the recovered failure categories, Limits and Notifications folded away, the continuation language and message style, and a Preview of the Standard message for a usage limit" width="388">
 
 The notification-area icon, moving:
 
@@ -253,7 +257,7 @@ The notification-area icon, moving:
 
 </details>
 
-[The full guide](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/GUIDE.md#what-it-looks-like) shows every part in every theme and language.
+[The full guide](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/GUIDE.md#what-it-looks-like) shows every part in every theme and language.
 
 ## Please read this limitation first
 
@@ -264,22 +268,22 @@ The notification-area icon, moving:
   has just confirmed is loaded, and an unloaded thread is resumed **only after you open that
   conversation in the app yourself**. It will not use GUI automation, will not force the
   conversation open, and will not queue a message on the off chance.
-  [The full guide](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/GUIDE.md#please-read-this-limitation-first)
+  [The full guide](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/GUIDE.md#please-read-this-limitation-first)
   has the measurement behind it. With the corresponding optional capability enabled under
-  **Advanced features**, Agent Auto Resume can run that turn itself while the Codex app is closed,
+  **Advanced features**, Hoppe Auto Resume can run that turn itself while the Codex app is closed,
   or leave the continuation in Codex's queue for when you open the conversation — both described in
-  [docs/EDITIONS.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/EDITIONS.md#run-a-conversation-here-while-codex-is-closed).
+  [docs/EDITIONS.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/EDITIONS.md#run-a-conversation-here-while-codex-is-closed).
 - **Google Antigravity**: Desktop IDE (`antigravity`) recovery can only deliver when a single
   verified live `language_server` is paired on loopback `127.0.0.1`, the trajectory is idle, and
   no foreign `presence/<uuid>.lock` or foreign queued step holds it. CLI / ACP conversations
   (`antigravity-cli`) can resume either through a paired daemon or non-interactively via exact
   UUID `agy.exe --resume=<uuid> --print=...` while idle and unlocked. When Antigravity is busy,
-  locked by another session, or Desktop IDE is closed without CLI fallback, Agent Auto Resume keeps
+  locked by another session, or Desktop IDE is closed without CLI fallback, Hoppe Auto Resume keeps
   the recovery safely waiting rather than starting GUI automation.
 
 ## Safety and privacy
 
-Agent Auto Resume resumes only the exact conversation that stopped, by its UUID, and only for a
+Hoppe Auto Resume resumes only the exact conversation that stopped, by its UUID, and only for a
 failure it can name; anything unclassified is left alone, and whenever it cannot be sure, it waits
 rather than sends. It reads Codex's own state read-only and never resends a message that may
 already have been delivered. For Google Antigravity, it uses read-only SQLite connections (`?mode=ro`),
@@ -316,16 +320,16 @@ Auto Resume).
 
 | | |
 | --- | --- |
-| **[The full guide](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/GUIDE.md)** | Everything above in full, and every setting, the notification, the command line, the safety model, privacy and testing. |
-| [PROJECT_STATUS.md](PROJECT_STATUS.md) | 1.1.4 single-package build instructions, coexistence verification, and dual-agent implementation milestones. |
-| [docs/ANTIGRAVITY_INTEGRATION_DESIGN.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/ANTIGRAVITY_INTEGRATION_DESIGN.md) | Antigravity SQLite/protobuf schema, loopback pairing, quota resolution, and readiness contracts. |
-| [docs/VERIFY.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/VERIFY.md) | How to check a downloaded archive is the one this project published, and how to rebuild a release. |
-| [docs/FEATURE_MATRIX.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/FEATURE_MATRIX.md) | Every capability this product claims, beside the evidence it has actually earned. |
-| [docs/PLUGIN.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/PLUGIN.md) | The Codex plugin layer: what setup fetches and checks, updates and removal. |
-| [docs/COMPARISON.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/COMPARISON.md) | Other projects in this space, and what each does better than this one. |
-| [docs/ROADMAP.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/ROADMAP.md) | Where the project is heading, release by release: a planned direction, not a promise. |
-| [docs/EDITIONS.md](docs/EDITIONS.md) | Optional capabilities bundled in 1.1.4, their effects, and how to enable and disable them. |
-| [docs/STANDARDS.md](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows/blob/main/docs/STANDARDS.md) | Every rule the product keeps, by id, with how each is held and the tests that hold it. |
+| **[The full guide](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/GUIDE.md)** | Everything above in full, and every setting, the notification, the command line, the safety model, privacy and testing. |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Fork release status and upstream implementation history. |
+| [docs/ANTIGRAVITY_INTEGRATION_DESIGN.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/ANTIGRAVITY_INTEGRATION_DESIGN.md) | Antigravity SQLite/protobuf schema, loopback pairing, quota resolution, and readiness contracts. |
+| [docs/VERIFY.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/VERIFY.md) | How to check a downloaded archive is the one this project published, and how to rebuild a release. |
+| [docs/FEATURE_MATRIX.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/FEATURE_MATRIX.md) | Every capability this product claims, beside the evidence it has actually earned. |
+| [docs/PLUGIN.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/PLUGIN.md) | The Codex plugin layer: what setup fetches and checks, updates and removal. |
+| [docs/COMPARISON.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/COMPARISON.md) | Other projects in this space, and what each does better than this one. |
+| [docs/ROADMAP.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/ROADMAP.md) | Where the project is heading, release by release: a planned direction, not a promise. |
+| [docs/EDITIONS.md](docs/EDITIONS.md) | Bundled optional capabilities, their effects, and how to enable and disable them. |
+| [docs/STANDARDS.md](https://github.com/HoppeStudios/hoppe-auto-resume/blob/main/docs/STANDARDS.md) | Every rule the product keeps, by id, with how each is held and the tests that hold it. |
 | [PRIVACY.md](docs/PRIVACY.md) | What is read, what is stored, and what is sent anywhere. |
 | [SECURITY.md](docs/SECURITY.md) | The threat model and how to report a vulnerability. |
 | [SUPPORT.md](docs/SUPPORT.md) | Where to report each kind of problem, and what not to paste into a public issue. |
@@ -336,7 +340,7 @@ Auto Resume).
 
 ## Credits and license
 
-Agent Auto Resume is maintained by **ZhangShuo-Master**. It derives from Codex Auto Resume, built by **songyb111-gachon** with the assistance of two AI development tools, OpenAI Codex and
+Hoppe Auto Resume is maintained by **HoppeStudios**. It is an MIT-licensed fork of [Agent Auto Resume](https://github.com/ZhangShuo-Master/Agent-auto-resume-windows) by **ZhangShuo-Master**, which derives from Codex Auto Resume, built by **songyb111-gachon** with the assistance of two AI development tools, OpenAI Codex and
 Anthropic Claude Code; [CONTRIBUTORS.md](docs/CONTRIBUTORS.md) has the full breakdown. Thanks to everyone who
 reported a problem, suggested a feature, tested a fix or sent one - [@cervinho](https://github.com/cervinho), [@barkshah2002-pixel](https://github.com/barkshah2002-pixel), [@ZionZhang42](https://github.com/ZionZhang42), [@aca22jy](https://github.com/aca22jy), [@Hunweibyn](https://github.com/Hunweibyn), [@TheEleage](https://github.com/TheEleage), [@Zephreo](https://github.com/Zephreo), [@Kdevaulo](https://github.com/Kdevaulo), [@weng-wen-jun](https://github.com/weng-wen-jun), [@kano0222](https://github.com/kano0222), [@CuuuuteBrainGoo](https://github.com/CuuuuteBrainGoo), [@Chen017](https://github.com/Chen017), [@Amin-Tgz](https://github.com/Amin-Tgz), [@7Magicbunny](https://github.com/7Magicbunny) and [@a115599663322](https://github.com/a115599663322), [@harshespop](https://github.com/harshespop) among them;
 [CONTRIBUTORS.md](docs/CONTRIBUTORS.md) says what each of them helped with, and the [changelog](docs/CHANGELOG.md)
