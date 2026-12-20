@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..domain.errors import AdapterError
 from ..domain import ids
-from ..win import kernel as win_kernel
+from ..win import inventory as win_inventory, kernel as win_kernel
 from . import loopback
 from .paths import official_server_binary
 
@@ -160,9 +160,39 @@ def pair_home(home: str | Path, *, proc_id=None,
     return verified[0]
 
 
+def _os_lock_holder(lock_path: Path, *, raw_empty: bool, paired_pid: int | None,
+                    file_holders=None) -> str:
+    """Resolve holder of a 0-byte or exclusively-locked OS presence file via Restart Manager."""
+    holders_fn = win_inventory.resource_users if file_holders is None else file_holders
+    try:
+        holders = holders_fn(lock_path)
+    except (AdapterError, OSError):
+        return "unknown"
+    if not isinstance(holders, list):
+        return "unknown"
+    pids: list[int] = []
+    for entry in holders:
+        if not isinstance(entry, dict):
+            return "unknown"
+        hpid = entry.get("pid")
+        if type(hpid) is not int or hpid <= 0:
+            return "unknown"
+        pids.append(hpid)
+    if not pids:
+        return "none" if raw_empty else "unknown"
+    if paired_pid is not None and all(hpid == paired_pid for hpid in pids):
+        return "paired"
+    return "foreign"
+
+
 def presence_holder(home: str | Path, thread_id: str, *, paired_pid: int | None = None,
-                    proc_id=None) -> str:
-    """Inspect ``presence/<thread_id>.lock`` and return ``'none'|'paired'|'foreign'|'unknown'``."""
+                    proc_id=None, file_holders=None) -> str:
+    """Inspect ``presence/<thread_id>.lock`` and return ``'none'|'paired'|'foreign'|'unknown'``.
+
+    Supports both legacy JSON lock files (``{"pid": ..., "created": ...}``) and
+    Antigravity 2.x 0-byte / exclusively-locked OS file locks queried through
+    Restart Manager (``win.inventory.resource_users``).
+    """
     if not ids.is_uuid(thread_id):
         return "unknown"
     if proc_id is None:
@@ -175,8 +205,21 @@ def presence_holder(home: str | Path, thread_id: str, *, paired_pid: int | None 
     if not exists:
         return "none"
 
-    data = _read_json_file(lock_path, MAX_LOCK_BYTES)
-    if data is None:
+    try:
+        raw = lock_path.read_bytes()
+    except OSError:
+        return _os_lock_holder(lock_path, raw_empty=False, paired_pid=paired_pid,
+                               file_holders=file_holders)
+    if not raw:
+        return _os_lock_holder(lock_path, raw_empty=True, paired_pid=paired_pid,
+                               file_holders=file_holders)
+    if len(raw) > MAX_LOCK_BYTES:
+        return "unknown"
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return "unknown"
+    if not isinstance(data, dict):
         return "unknown"
     pid = data.get("pid")
     if type(pid) is not int or pid <= 0:

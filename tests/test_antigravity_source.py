@@ -192,6 +192,30 @@ class AntigravitySourceTests(unittest.TestCase):
         self.ag.add_user_step(T1, 5, "human typed next message", status=pb.STEP_STATUS_DONE, created_at=BASE + 8)
         self.assertEqual(self.source.rescan_evidence(T1, turns[0]["turn_id"]), "later_message")
 
+    def test_repeated_quota_error_after_wakeup_preserves_first_completed_at(self):
+        self.ag.add_conversation(T1)
+        self.ag.add_user_step(T1, 0, "work on task", created_at=BASE, execution_id=E1)
+        self.ag.add_error_step(
+            T1, 1, step_type=pb.STEP_TYPE_ERROR_MESSAGE, status=pb.STEP_STATUS_DONE,
+            error_code=429, rpc_error_details=tuple(quota_error_info(RESET)),
+            created_at=BASE + 10, execution_id=None,
+        )
+        # Non-progress wakeup step (type=101) followed by repeated identical quota error
+        self.ag.add_progress_step(T1, 2, step_type=101, created_at=BASE + 50, execution_id=E2)
+        self.ag.add_error_step(
+            T1, 3, step_type=pb.STEP_TYPE_ERROR_MESSAGE, status=pb.STEP_STATUS_DONE,
+            error_code=429, rpc_error_details=tuple(quota_error_info(RESET)),
+            created_at=BASE + 52, execution_id=None,
+        )
+        latest = self.source.latest(T1)
+        self.assertIsNotNone(latest)
+        self.assertEqual(latest["status"], "failed")
+        self.assertEqual(latest["completed_at"], BASE + 10)
+        parsed = detect(latest)
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["category"], "usage_limit")
+        self.assertEqual(parsed["completed_at"], BASE + 10)
+
 
 if __name__ == "__main__":
     unittest.main()

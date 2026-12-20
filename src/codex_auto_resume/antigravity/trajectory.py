@@ -232,6 +232,8 @@ def decode_steps_and_turns(thread_id: str, rows, tmap: dict[int, dict], tmeta: d
                 "has_progress": False,
                 "error_classification": None,
                 "error_step": None,
+                "first_error_at": None,
+                "first_error_category": None,
                 "max_idx": idx,
                 "tokens": meta.get("total_tokens"),
                 "model_num": meta.get("generator_model") or meta.get("requested_model"),
@@ -271,6 +273,8 @@ def decode_steps_and_turns(thread_id: str, rows, tmap: dict[int, dict], tmeta: d
                 "has_progress": False,
                 "error_classification": None,
                 "error_step": None,
+                "first_error_at": None,
+                "first_error_category": None,
                 "max_idx": idx,
                 "tokens": meta.get("total_tokens"),
                 "model_num": meta.get("generator_model") or meta.get("requested_model"),
@@ -293,11 +297,16 @@ def decode_steps_and_turns(thread_id: str, rows, tmap: dict[int, dict], tmeta: d
             if ss == STEP_STATUS_DONE and current["error_classification"] is not None:
                 current["error_classification"] = None
                 current["error_step"] = None
+                current["first_error_at"] = None
+                current["first_error_category"] = None
 
         if ss in IN_PROGRESS_STEP_STATUSES:
             current["status"] = "inProgress"
             current["completed_at"] = None
             current["error_classification"] = None
+            if st in PROGRESS_STEP_TYPES:
+                current["first_error_at"] = None
+                current["first_error_category"] = None
             continue
 
         if st == STEP_TYPE_ERROR_MESSAGE or ss == STEP_STATUS_ERROR:
@@ -307,20 +316,28 @@ def decode_steps_and_turns(thread_id: str, rows, tmap: dict[int, dict], tmeta: d
             end_ts = valid_epoch(ts_completed or ts_started)
             classified = classify_failure(err_details, step_status=ss, transcript_error=tr_err, completed_at=end_ts)
             if classified["status"] == "failed":
+                cat = classified.get("category")
+                if current["first_error_at"] is None or current["first_error_category"] != cat:
+                    current["first_error_at"] = end_ts
+                    current["first_error_category"] = cat
                 current["status"] = "failed"
-                current["completed_at"] = end_ts
+                current["completed_at"] = current["first_error_at"]
                 current["error_classification"] = classified
                 current["error_step"] = (err_details, end_ts)
             elif classified["status"] == "interrupted":
                 current["status"] = "interrupted"
                 current["completed_at"] = end_ts
                 current["error_classification"] = None
+                current["first_error_at"] = None
+                current["first_error_category"] = None
             continue
 
         if ss in (STEP_STATUS_CANCELED, STEP_STATUS_INTERRUPTED):
             current["status"] = "interrupted"
             current["completed_at"] = valid_epoch(ts_completed or ts_started)
             current["error_classification"] = None
+            current["first_error_at"] = None
+            current["first_error_category"] = None
         elif current["error_classification"] is None:
             if current["status"] != "inProgress" or st == STEP_TYPE_PLANNER_RESPONSE:
                 current["status"] = "completed"
