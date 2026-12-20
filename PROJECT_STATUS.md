@@ -1,4 +1,12 @@
-# Project Progress Tracker (`Agent-auto-resume-windows`)
+# Hoppe Auto Resume project status
+
+## HoppeStudios v1.1.5
+
+[v1.1.5](https://github.com/HoppeStudios/hoppe-auto-resume/releases/tag/v1.1.5) is the first HoppeStudios release. The Windows installer and ZIP were built locally. The installer reproducibility check, feature audit, bootstrap check, and isolated Windows install and uninstall smoke test passed. Both public downloads matched the SHA-256 files published with the release.
+
+ZIP SHA-256 `56b54805e778d3fc2b4cf2275f794c5ee549456ff5282926236f13f86df98f31`.
+
+## Upstream project history
 
 > Maintained throughout the expansion of `songyb111-gachon/codex-auto-resume-windows` (`v0.6.26`, commit `b919fb759`) to monitor and auto-resume both **Codex** and **Google Antigravity** (Desktop IDE + CLI) on Windows while preserving existing user interaction flows.
 
